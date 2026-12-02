@@ -79,18 +79,6 @@
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://buildsignals.com/compare/</loc>
-    <lastmod>2026-11-26</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://buildsignals.com/compare/how-to-choose-a-pay-per-appointment-agency</loc>
-    <lastmod>2026-11-26</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
     <loc>https://buildsignals.com/blog/pay-per-appointment-vs-retainer-agency</loc>
     <lastmod>2026-12-01</lastmod>
     <changefreq>monthly</changefreq>
@@ -141,6 +129,24 @@
   <url>
     <loc>https://buildsignals.com/blog/how-to-get-more-kitchen-and-bathroom-remodel-leads</loc>
     <lastmod>2026-10-02</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://buildsignals.com/compare/</loc>
+    <lastmod>2026-12-02</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://buildsignals.com/compare/how-to-choose-a-pay-per-appointment-agency</loc>
+    <lastmod>2026-11-26</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://buildsignals.com/compare/pay-per-lead-vs-pay-per-appointment</loc>
+    <lastmod>2026-12-02</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>

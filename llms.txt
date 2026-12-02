@@ -100,5 +100,6 @@
 
 - [Compare lead sources](https://buildsignals.com/compare/)
 - [How to Pick the Best Pay Per Appointment Agency for Contractors](https://buildsignals.com/compare/how-to-choose-a-pay-per-appointment-agency)
+- [Pay Per Lead vs Pay Per Appointment vs Pay Per Close](https://buildsignals.com/compare/pay-per-lead-vs-pay-per-appointment)
 
 <!-- /compare -->
