@@ -251,6 +251,7 @@ pre.format{margin:0;font:13.5px/1.6 ui-monospace,SFMono-Regular,Menlo,monospace;
   </nav>
   <div class="navhead">Telling the owner</div>
   <nav>
+      <button data-tab="slack">Slack</button>
       <button data-tab="sendblue">Sendblue</button>
   </nav>
   </div>
@@ -263,7 +264,7 @@ pre.format{margin:0;font:13.5px/1.6 ui-monospace,SFMono-Regular,Menlo,monospace;
       <li>8am to 8pm their time</li>
       <li>No exact prices</li>
     </ul>
-    <p class="upd">Updated Nov 16, 2026</p>
+    <p class="upd">Updated Dec 2, 2026</p>
   </div>
 </aside>
 <main>
@@ -281,16 +282,17 @@ pre.format{margin:0;font:13.5px/1.6 ui-monospace,SFMono-Regular,Menlo,monospace;
   </div>
 
   <div class="block">
-    <h2>Your two tools</h2>
+    <h2>Your tools</h2>
     <div class="tw"><table>
       <thead><tr><th>Tool</th><th>What it's for</th><th>Where</th></tr></thead>
       <tbody>
         <tr><td class="q">The CRM (GoHighLevel)</td><td>Calling and texting leads, booking visits, notes and stages. You'll mostly use <b>Conversations</b> (texts, and your call list under Manual Actions), <b>Calendars</b> and <b>Contacts</b>.</td><td>my.buildsignals.com<small>On your phone: the LeadConnector app</small></td></tr>
-        <tr><td class="q">Sendblue</td><td>Texting the owners in each client's group chat.</td><td>dashboard.sendblue.com</td></tr>
+        <tr><td class="q">Slack</td><td>Talking with Leo and the team, and with each client in their own private channel. The bot posts each client's visits there for you.</td><td>build-signals.slack.com<small>On your phone: the Slack app</small></td></tr>
+        <tr><td class="q">Sendblue</td><td>Texting owners in their group chat, only for clients who aren't on Slack yet.</td><td>dashboard.sendblue.com</td></tr>
         <tr><td class="q">This call desk</td><td>How to do everything.</td><td>buildsignals.com/calldesk</td></tr>
       </tbody>
     </table></div>
-    <p class="muted">Log in to both with your @buildsignals.com email. That's buildsignals, with an s. Your numbers (dials, bookings and speed to lead) are on the CRM's <b>Dashboard</b>, under ISA calls and booking scorecard. Can't see it? Tell Leo.</p>
+    <p class="muted">Log in to each one with your @buildsignals.com email. That's buildsignals, with an s. Your numbers (dials, bookings and speed to lead) are on the CRM's <b>Dashboard</b>, under ISA calls and booking scorecard. Can't see it? Tell Leo.</p>
   </div>
 
   <div class="block">
@@ -304,7 +306,7 @@ pre.format{margin:0;font:13.5px/1.6 ui-monospace,SFMono-Regular,Menlo,monospace;
         <li><span class="n">Step 2</span><b>Ask</b><span class="d">What they want done, materials, and who decides.</span><span class="r">You know the job and who'll be there</span></li>
         <li><span class="n">Step 3</span><b>Book</b><span class="d">A day and time on the client's calendar. Get the address.</span><span class="r">The visit is on the calendar</span></li>
         <li><span class="n">Step 4</span><b>Confirm</b><span class="d">Check the Lead Profile. Set the stage to Booked&nbsp;- Confirmed.</span><span class="r">The owner gets a text by itself</span></li>
-        <li><span class="n">Step 5</span><b>Tell the owner</b><span class="d">Post the visit in the client's group chat.</span><span class="r">The owner has every detail</span></li>
+        <li><span class="n">Step 5</span><b>Tell the owner</b><span class="d">On Slack, the bot posts it for you. Not on Slack yet: post it in their group chat.</span><span class="r">The owner has every detail</span></li>
       </ol>
       <div class="jf-down" aria-hidden="true"></div>
       <div class="jf-io"><span class="k">You end with</span><span>A confirmed visit. The owner goes to the home, measures, and gives the price. That part isn't your job.</span></div>
@@ -372,7 +374,9 @@ pre.format{margin:0;font:13.5px/1.6 ui-monospace,SFMono-Regular,Menlo,monospace;
         <tr><td class="q">Lead Profile</td><td>A short write-up of the lead on their contact. The owner gets it by text when you set Booked&nbsp;- Confirmed.</td></tr>
         <tr><td class="q">Tag</td><td>A label on a contact. It tells the CRM what to do with them.</td></tr>
         <tr><td class="q">Workflow</td><td>A robot in the CRM. It sends texts and adds calls to your list by itself.</td></tr>
-        <tr><td class="q">Sendblue</td><td>The app we use to text the owners.</td></tr>
+        <tr><td class="q">Slack</td><td>The app our team and our clients chat in. Each client has a private channel with us, like #valencia-construction-pros.</td></tr>
+        <tr><td class="q">BuildSignals bot</td><td>Posts each visit in the client's Slack channel by itself, and replies under it when the visit is confirmed, moves or is cancelled.</td></tr>
+        <tr><td class="q">Sendblue</td><td>The app we use to text owners who aren't on Slack yet.</td></tr>
       </tbody>
     </table></div>
   </div>
@@ -392,7 +396,7 @@ pre.format{margin:0;font:13.5px/1.6 ui-monospace,SFMono-Regular,Menlo,monospace;
       <li>Booking by text is the last resort. Try to get them on a call.</li>
       <li>Only call between 8am and 8pm their time.</li>
       <li>No exact prices. You can say "most projects start at $8,000."</li>
-      <li>Never write a price you told them in the Lead Profile or the group chat.</li>
+      <li>Never write a price you told them in the Lead Profile, in Slack or in the group chat.</li>
       <li>Only offer days the client can come.</li>
       <li>If someone says stop calling or texting, stop. Move them to Dead and turn on DND on their contact.</li>
       <li>Not sure? Ask Leo. Asking is always better than guessing.</li>
@@ -405,6 +409,7 @@ pre.format{margin:0;font:13.5px/1.6 ui-monospace,SFMono-Regular,Menlo,monospace;
       <li>Find the Google Workspace invite in your personal email and set up your @buildsignals.com email.</li>
       <li>Log in to the CRM at <b>my.buildsignals.com</b> with that email. If it says no password is set, click <b>Forgot password</b>, or ask Leo to set one for you. A security code goes to your phone.</li>
       <li>Get the <b>LeadConnector</b> app: the App Store on an iPhone, Google Play on Android. Log in with the same email. Allow notifications and the microphone.</li>
+      <li>Open the Slack invite in your @buildsignals.com email and join Build Signals. Get the Slack app on your phone too. See <a href="#slack" data-go="slack">Slack</a>.</li>
       <li>Open the Sendblue invite in your @buildsignals.com email, then turn on your notifications in <a href="#sendblue" data-go="sendblue">Sendblue</a>.</li>
       <li>Sign your contract and fill out your payment setup. They're in the Google Drive folder Leo shared with you.</li>
       <li>Listen to the <a href="#recordings" data-go="recordings">Recordings</a>. Read the <a href="#script" data-go="script">Call script</a> out loud a few times.</li>
@@ -428,10 +433,10 @@ pre.format{margin:0;font:13.5px/1.6 ui-monospace,SFMono-Regular,Menlo,monospace;
     <ol>
       <li>Open <a href="#crm" data-go="crm">Manual Actions</a> and call in the order under "Who to call first."</li>
       <li>New lead comes in? Stop what you're doing and call them.</li>
-      <li>Do Dream Bath, SFL Builders and RWS Building (Eastern) and Punch List (Central) calls first. Their 8pm comes 2 to 3 hours before Pacific's.</li>
+      <li>Do Dream Bath and RWS Building (Eastern) calls first. Their 8pm comes 3 hours before Pacific's.</li>
       <li>Answer texts fast.</li>
       <li>After every call, set the stage and leave a note.</li>
-      <li>Every time you book a visit, tell the owner. See <a href="#sendblue" data-go="sendblue">Sendblue</a>.</li>
+      <li>Every time you book a visit, make sure the owner hears about it. See <a href="#slack" data-go="slack">Slack</a>.</li>
       <li>Your list is done when Manual Actions is empty. It shows 20 calls a page, so click <b>Next</b> at the bottom to see the rest.</li>
     </ol>
   </div>
@@ -442,7 +447,7 @@ pre.format{margin:0;font:13.5px/1.6 ui-monospace,SFMono-Regular,Menlo,monospace;
     <ol>
       <li><b>Manual Actions:</b> every call is done.</li>
       <li><b>Reschedules:</b> every visit that needs to move or cancel is taken care of. See <a href="#reschedule" data-go="reschedule">Rescheduling</a>.</li>
-      <li><b>Owners:</b> every owner has been told what they need to know, and every owner's text is answered. See <a href="#sendblue" data-go="sendblue">Sendblue</a>.</li>
+      <li><b>Owners:</b> every owner knows about their visits, and every owner's message is answered, in Slack and in Sendblue. See <a href="#slack" data-go="slack">Slack</a>.</li>
       <li><b>Leads:</b> every text is answered, and every lead you talked to has the right stage and a note.</li>
     </ol>
   </div>
@@ -464,7 +469,8 @@ pre.format{margin:0;font:13.5px/1.6 ui-monospace,SFMono-Regular,Menlo,monospace;
         <tr><td class="q"><a href="#book" data-go="book">Book a visit</a></td><td>You're putting a visit on the calendar.</td></tr>
         <tr><td class="q"><a href="#reschedule" data-go="reschedule">Rescheduling</a></td><td>Someone wants to move or cancel a visit.</td></tr>
         <tr><td class="q"><a href="#clients" data-go="clients">Clients</a></td><td>You need a client's number, calendar, owner, days or current deal.</td></tr>
-        <tr><td class="q"><a href="#sendblue" data-go="sendblue">Sendblue</a></td><td>You're telling an owner about a visit.</td></tr>
+        <tr><td class="q"><a href="#slack" data-go="slack">Slack</a></td><td>You're telling an owner about a visit, or an owner wrote to us.</td></tr>
+        <tr><td class="q"><a href="#sendblue" data-go="sendblue">Sendblue</a></td><td>The client isn't on Slack yet.</td></tr>
       </tbody>
     </table></div>
     <p class="muted" style="margin-top:12px">Names like Maria, Brian and Valencia and times like Thursday at 10 are just examples. Use the real ones. Where you see [your name], say your name.</p>
@@ -520,7 +526,7 @@ pre.format{margin:0;font:13.5px/1.6 ui-monospace,SFMono-Regular,Menlo,monospace;
           <p class="they">The other person can't be there, or they're not ready?</p>
           <blockquote>"Okay, when would be a good time for us to call you back?"</blockquote>
           <p class="they">Near a holiday, try one of these:</p>
-          <blockquote>"That's perfectly fair. Why don't I call you back in two weeks, after Thanksgiving, and we'll find a time then?"</blockquote>
+          <blockquote>"That's perfectly fair. Why don't I call you back in two weeks, and we'll find a time then?"</blockquote>
           <blockquote>"Why don't I put something on the calendar for now, and I'll call you two days before to make sure it still works?"</blockquote>
           <p>They say yes to a time: book it. If it's a "for now" time, also set a Follow Up Date for two days before and write "tentative" in a note. Otherwise set a Follow Up Date for when they said.</p></div></div>
 
@@ -546,7 +552,7 @@ pre.format{margin:0;font:13.5px/1.6 ui-monospace,SFMono-Regular,Menlo,monospace;
       <li>Book it on the client's calendar. See <a href="#book" data-go="book">Book a visit</a>.</li>
       <li>Check the Lead Profile and take out any price. See <a href="#crm" data-go="crm">CRM steps</a>.</li>
       <li>Move the stage to <b>Booked&nbsp;- Confirmed</b>. About a minute later, the owner gets the Lead Profile by text.</li>
-      <li>Tell the owner in their group chat. See <a href="#sendblue" data-go="sendblue">Sendblue</a>.</li>
+      <li>Tell the owner. On Slack, the bot posts it in their channel a few minutes after you set Booked&nbsp;- Confirmed. Not on Slack yet: post it in their group chat. See <a href="#slack" data-go="slack">Slack</a>.</li>
     </ol>
   </div>
 </section>
@@ -586,10 +592,10 @@ pre.format{margin:0;font:13.5px/1.6 ui-monospace,SFMono-Regular,Menlo,monospace;
           <p><b>Say it back:</b></p><blockquote>"Perfect. Thursday at 10 at 123 Oak St. Brian, the owner, will be there."</blockquote></div></div>
 
       <div class="step solo"><div class="text"><h3>Another way to say it</h3><p>Here's how Leo does these calls. Use whichever feels natural.</p>
-        <blockquote>"Hey Maria, it's [your name] with Contractor 2.0. You booked for November 21st at 12. You'd be surprised how many bots come through, so I just want to make sure you're a real person."</blockquote>
+        <blockquote>"Hey Maria, it's [your name] with Valencia. You booked for November 21st at 12. You'd be surprised how many bots come through, so I just want to make sure you're a real person."</blockquote>
         <blockquote>"I'd also love to learn more about what you've got going on. What kind of bathroom are you thinking of doing?"</blockquote>
         <blockquote>"Thanks for sharing. Is 2688 67th Avenue the right address for the visit on the 21st?"</blockquote>
-        <blockquote>"In case you didn't see the text, you'll be meeting with Esteban, the owner. He'll walk through the project with you and give you material options and numbers on the spot, and he'll have samples. So we're showing everyone the right thing, will anyone else on the title of the house be there too, like your husband?"</blockquote>
+        <blockquote>"In case you didn't see the text, you'll be meeting with Brian, the owner. He'll walk through the project with you and give you material options and numbers on the spot, and he'll have samples. So we're showing everyone the right thing, will anyone else on the title of the house be there too, like your husband?"</blockquote>
         <blockquote>"Great. We'll see you then."</blockquote></div></div>
 
       <div class="step solo"><div class="text"><h3>4. Check the Lead Profile and leave a note</h3><p>A few minutes after the call, the <b>Lead Profile</b> on the contact fills in by itself. Read it and fix anything wrong before the next step. The owner gets this exact text. The steps are on <a href="#crm" data-go="crm">CRM steps</a>.</p>
@@ -600,11 +606,12 @@ pre.format{margin:0;font:13.5px/1.6 ui-monospace,SFMono-Regular,Menlo,monospace;
         <p>That's it. In about a minute, the CRM stops the confirm calls and texts and sends the owner the Lead Profile by itself. You don't touch the tags.</p></div>
         <div class="shots"><a href="img/guide-opp-open.jpg" target="_blank"><img src="img/guide-opp-open.jpg" alt="Actions, three dots and View Opportunity details circled" loading="lazy"></a><a href="img/guide-stage-choose.jpg" target="_blank"><img src="img/guide-stage-choose.jpg" alt="Stage list with Booked&nbsp;- Confirmed and Update circled" loading="lazy"></a></div></div>
 
-      <div class="step"><div class="text"><h3>6. Tell the owner</h3><p>Post it in the client's group chat, with <b>Confirmed appointment:</b> on the first line. Copy the format, fill it in, and send it. See <a href="#sendblue" data-go="sendblue">Sendblue</a>. Now you're done.</p>
+      <div class="step"><div class="text"><h3>6. Tell the owner</h3><p><b>Client on Slack:</b> nothing to post. The bot put this visit in their channel when they booked, and once you set Booked&nbsp;- Confirmed it replies under it that the visit is confirmed, with the Lead Profile. See <a href="#slack" data-go="slack">Slack</a>. Now you're done.</p>
+        <p><b>Not on Slack yet:</b> post it in the client's group chat, with <b>Confirmed appointment:</b> on the first line. Copy the format, fill it in, and send it. See <a href="#sendblue" data-go="sendblue">Sendblue</a>. Now you're done.</p>
         <p>Owners treat an unconfirmed visit as a maybe. Your stage change and your post are what tell them to go.</p>
-        <p><b>The owner always gets the appointment,</b> even if the lead never answers you. If you couldn't reach them, post it with <b>New appointment (UNCONFIRMED):</b> at the top.</p>
+        <p><b>The owner always gets the appointment,</b> even if the lead never answers you. On Slack, the bot posted it with <b>New appointment (UNCONFIRMED):</b> at the top as soon as they booked. Not on Slack yet and you couldn't reach them? Post it with <b>New appointment (UNCONFIRMED):</b> at the top.</p>
         <button class="btn" data-copy="format3">Copy format</button>
-        <p class="caution">Not every client has a Sendblue chat. The table at the bottom of <a href="#sendblue" data-go="sendblue">Sendblue</a> shows where each owner gets their messages.</p></div>
+        <p class="caution">The table at the bottom of <a href="#sendblue" data-go="sendblue">Sendblue</a> shows each client's Slack channel, and where to post until they join it.</p></div>
         <div class="shots"><pre class="format" id="format3">Confirmed appointment:
 Name: Maria Lopez
 Phone: (209) 555-0142
@@ -620,13 +627,13 @@ Notes: Booked online, then confirmed by phone with our team. Her husband will be
     <div class="tw"><table>
       <thead><tr><th>What happened</th><th>What you do</th><th>The stage</th></tr></thead>
       <tbody>
-        <tr><td class="q">No answer</td><td>Move on (Let's Start takes the call off your list; otherwise delete it in Manual Actions). The CRM texts them and adds your next call by itself. <b>Still tell the owner.</b> Post it with <b>New appointment (UNCONFIRMED):</b> at the top and this note: "Booked online. We haven't reached them yet."</td><td>Leave it on <b>Booked</b></td></tr>
+        <tr><td class="q">No answer</td><td>Move on (Let's Start takes the call off your list; otherwise delete it in Manual Actions). The CRM texts them and adds your next call by itself. <b>Still tell the owner.</b> On Slack, the bot already posted it as UNCONFIRMED. Not on Slack yet: post it with <b>New appointment (UNCONFIRMED):</b> at the top and this note: "Booked online. We haven't reached them yet."</td><td>Leave it on <b>Booked</b></td></tr>
         <tr><td class="q">They text YES</td><td>The CRM stops the confirm calls by itself. Then do steps 4, 5 and 6.</td><td><b>Booked&nbsp;- Confirmed</b></td></tr>
         <tr><td class="q">They text back but won't pick up</td><td>Ask your questions by text. Keep it short. Then do steps 4, 5 and 6.</td><td><b>Booked&nbsp;- Confirmed</b></td></tr>
         <tr><td class="q">They want a new time</td><td>Follow <a href="#reschedule" data-go="reschedule">Rescheduling</a>.</td><td><b>Booked&nbsp;- Confirmed</b></td></tr>
         <tr><td class="q">They want to cancel</td><td>Follow <a href="#reschedule" data-go="reschedule">Rescheduling</a>.</td><td><b>Follow Up</b></td></tr>
-        <tr><td class="q">A bot, too far away, too small a job, or not interested</td><td>Cancel the visit, tell the owner if they already know about it, and write why in a note.</td><td><b>Dead</b></td></tr>
-        <tr><td class="q">You reach them after you told the owner</td><td>Do steps 4 and 5. Then post the details again with <b>Confirmed appointment:</b> at the top.</td><td><b>Booked&nbsp;- Confirmed</b></td></tr>
+        <tr><td class="q">A bot, too far away, too small a job, or not interested</td><td>Cancel the visit and write why in a note. If the owner already knows about it, tell them why. On Slack, reply under the bot's cancel post.</td><td><b>Dead</b></td></tr>
+        <tr><td class="q">You reach them after you told the owner</td><td>Do steps 4 and 5. On Slack, the bot replies under its post that the visit is confirmed. Not on Slack yet: post the details again with <b>Confirmed appointment:</b> at the top.</td><td><b>Booked&nbsp;- Confirmed</b></td></tr>
       </tbody>
     </table></div>
   </div>
@@ -718,8 +725,8 @@ Notes: Booked online, then confirmed by phone with our team. Her husband will be
       <div class="row"><div class="k"><h3>Wants a new time</h3><p>They need to change their visit</p></div>
         <div class="v"><p>Give two new times right away. Then follow the <a href="#reschedule" data-go="reschedule">Rescheduling</a> steps.</p><p class="muted">A reschedule is often a polite way to cancel, but about 1 in 4 really do want a new day. Always offer one.</p></div></div>
 
-      <div class="row"><div class="k"><h3>The owner needs to move it</h3><p>They ask in their group chat</p></div>
-        <div class="v"><p>That's on us. Call the lead, find a new time that works for both, move the visit, and tell the owner in the chat.</p></div></div>
+      <div class="row"><div class="k"><h3>The owner needs to move it</h3><p>They ask in Slack or their group chat</p></div>
+        <div class="v"><p>That's on us. Call the lead, find a new time that works for both, and move the visit. On Slack, the bot posts the new time under the visit. Not on Slack yet: tell the owner in the chat.</p></div></div>
 
       <div class="row"><div class="k"><h3>Cancels by text</h3><p>They were booked and texted to cancel</p></div>
         <div class="v"><p><b>Goal:</b> get a new time or a day to follow up.</p><blockquote>"Thanks for letting me know, Maria. Would the same time tomorrow work?"</blockquote><p>Only ask this if the client can come then and they didn't already say when. Then follow the <a href="#reschedule" data-go="reschedule">Rescheduling</a> steps.</p></div></div>
@@ -792,7 +799,7 @@ Notes: Booked online, then confirmed by phone with our team. Her husband will be
         <tr><td class="q">Concrete or walls (HSD Masonry)</td><td>$10,000<small>100 for everything: at least 100 square feet of concrete or 100 feet of retaining wall</small></td></tr>
       </tbody>
     </table></div>
-    <p class="muted">Punch List, SFL Builders Group and RWS Building have their own starting prices. See <a href="#clients" data-go="clients">Clients</a>. Every client's jobs start around $10,000, so a small repair or one new cabinet isn't a fit.</p>
+    <p class="muted">RWS Building has its own starting prices. See <a href="#clients" data-go="clients">Clients</a>. Every client's jobs start around $10,000, so a small repair or one new cabinet isn't a fit.</p>
   </div>
 
   <div class="block">
@@ -835,7 +842,7 @@ Notes: Booked online, then confirmed by phone with our team. Her husband will be
 
   <div class="block">
     <h2>What each client does</h2>
-    <p>Most do bathrooms, walk-in showers and kitchens. A few are different: HSD Masonry does concrete and walls, Sakura Cucina does kitchens with custom Italian cabinets, Deluxe LifeCote coats the outside of houses, SFL Builders Group is in Florida and does bathrooms only, RWS Building is in New Jersey and New York and does tile walk-in showers only, and MTR Baths does a lot of walk-in tubs for seniors. Every client's details are on <a href="#clients" data-go="clients">Clients</a>.</p>
+    <p>Most do bathrooms, walk-in showers and kitchens. A few are different: HSD Masonry does concrete and walls, Deluxe LifeCote coats the outside of houses, RWS Building is in New Jersey and New York and does tile walk-in showers only, and MTR Baths does a lot of walk-in tubs for seniors. Every client's details are on <a href="#clients" data-go="clients">Clients</a>.</p>
   </div>
 </section>
 
@@ -980,7 +987,8 @@ Notes:
           <li>Added the wrong tag? Click the x on it and tell Leo.</li></ul></div>
         <div class="shots"><a href="img/guide-tags.jpg" target="_blank"><img src="img/guide-tags.jpg" alt="Tags and the x on a tag circled" loading="lazy"></a></div></div>
 
-      <div class="step"><div class="text"><h3>10. Tell the owner</h3><p>Post the visit in the client's group chat in <a href="#sendblue" data-go="sendblue">Sendblue</a>. Copy the format and fill it in from the contact.</p>
+      <div class="step"><div class="text"><h3>10. Tell the owner</h3><p><b>Client on Slack:</b> the bot posts the visit in their channel by itself, a few minutes after you set Booked&nbsp;- Confirmed. Check it looks right. See <a href="#slack" data-go="slack">Slack</a>.</p>
+        <p><b>Not on Slack yet:</b> post the visit in the client's group chat in <a href="#sendblue" data-go="sendblue">Sendblue</a>. Copy the format and fill it in from the contact.</p>
         <p>Get the address from <b>All fields</b> (Street address, City, State, Postal code). Check there before you ever write "no address."</p>
         <button class="btn" data-copy="format">Copy format</button></div>
         <div class="shots"><pre class="format" id="format">New appointment:
@@ -1127,7 +1135,7 @@ Notes: Confirmed by phone with our team. Her husband will be there.</pre><p clas
         <div class="shots"><a href="img/guide-book-team.jpg" target="_blank"><img src="img/guide-book-team.jpg" alt="Team member list with the client's name circled" loading="lazy"></a></div></div>
 
       <div class="step"><div class="text"><h3>4. Set the time and book</h3><p>Check the time zone is the client's. Pick the date, then a time from the <b>Slot</b> list, then click <b>Book appointment</b>.</p>
-        <p class="caution"><b>Eastern and Central clients (Dream Bath, SFL Builders Group, RWS Building, Punch List):</b> before you offer times, set the time zone in the box to the client's. Then the slots show the homeowner's own time, and the time you say is the time you book. With the box on Pacific, a 12:00 slot is 3:00 PM in Florida and Ohio. Before you click Book, check the time in the box is the same number you told them on the call.</p>
+        <p class="caution"><b>Eastern clients (Dream Bath, RWS Building):</b> before you offer times, set the time zone in the box to the client's. Then the slots show the homeowner's own time, and the time you say is the time you book. With the box on Pacific, a 12:00 slot is 3:00 PM in Ohio and New Jersey. Before you click Book, check the time in the box is the same number you told them on the call.</p>
         <p>The Slot list only shows open times, spaced so the owner is never double-booked. The lead wants a time that isn't in the list, but it's on the client's days? Ask Leo before you book it. DRH is the one exception: see <a href="#clients" data-go="clients">Clients</a>.</p>
         <p class="muted">The CRM texts the homeowner "you're all set" right away, then reminders 3 days before, the day before and the day of.</p></div>
         <div class="shots"><a href="img/guide-book-time.jpg" target="_blank"><img src="img/guide-book-time.jpg" alt="Time zone, date and time, and Book appointment circled" loading="lazy"></a></div></div>
@@ -1142,7 +1150,7 @@ Notes: Confirmed by phone with our team. Her husband will be there.</pre><p clas
     <h2>Never book these on the calendar</h2>
     <ul>
       <li><b>A second visit.</b> The owner is going back to measure again or show a design. Booking it would text the homeowner and the owner like it's a brand new visit. Tell Leo the day and time instead.</li>
-      <li><b>A Punch List visit that isn't in Driive yet.</b> Book it in Driive first. See <a href="#clients" data-go="clients">Clients</a>.</li>
+      <li><b>A Deluxe LifeCote visit that isn't on their Calendly yet.</b> Book it on their Calendly first. See <a href="#clients" data-go="clients">Clients</a>.</li>
     </ul>
   </div>
 </section>
@@ -1154,7 +1162,7 @@ Notes: Confirmed by phone with our team. Her husband will be there.</pre><p clas
   </header>
 
   <div class="block">
-    <p>A reschedule is often a polite way to cancel, but about 1 in 4 really do want a new day, so always offer one. Owners sometimes ask to move a visit in their group chat too. That's on us: call the lead and move it.</p>
+    <p>A reschedule is often a polite way to cancel, but about 1 in 4 really do want a new day, so always offer one. Owners sometimes ask to move a visit in Slack or their group chat too. That's on us: call the lead and move it.</p>
     <h2>They want to move it, and you're on the phone</h2>
     <div class="rows counted">
       <div class="row"><div class="k"><h3>On the phone</h3><p>Offer two new times</p></div>
@@ -1163,8 +1171,8 @@ Notes: Confirmed by phone with our team. Her husband will be there.</pre><p clas
         <div class="v"><p>On the contact, click the three dots on the visit, then <b>Edit</b>. Change the date and time, check the time zone, and click <b>Save</b>.</p>
           <div class="shots"><a href="img/guide-appt-edit.jpg" target="_blank"><img src="img/guide-appt-edit.jpg" alt="Three dots and Edit circled" loading="lazy"></a><a href="img/guide-reschedule.jpg" target="_blank"><img src="img/guide-reschedule.jpg" alt="Time zone, date and time, and Save circled" loading="lazy"></a></div>
           <p class="muted" style="margin-top:12px">The homeowner gets a new "you're all set" text by itself. That's normal. If they still get reminders for the old time, tell Leo.</p></div></div>
-      <div class="row"><div class="k"><h3>Tell the owner</h3><p>In their group chat</p></div>
-        <div class="v"><pre class="format" id="format4">Rescheduled appointment:
+      <div class="row"><div class="k"><h3>Tell the owner</h3><p>The bot, or their group chat</p></div>
+        <div class="v"><p>On Slack, the bot posts the new time under the visit by itself. Not on Slack yet: post this in their group chat.</p><pre class="format" id="format4">Rescheduled appointment:
 Name: Maria Lopez
 Phone: (209) 555-0142
 Address: 123 Oak St, Modesto, CA 95350
@@ -1180,8 +1188,8 @@ Notes: She asked to move it. Her husband will still be there.</pre><button class
     <div class="rows counted">
       <div class="row"><div class="k"><h3>Text them back</h3><p>Right away</p></div>
         <div class="v"><p><b>They didn't say when:</b> ask about the same time tomorrow, but only if the client can come then. The days are on the <a href="#clients" data-go="clients">Clients</a> page.</p><blockquote>"Thanks for letting me know, Maria. Would the same time tomorrow work?"</blockquote><p><b>The client can't come then:</b> ask about the next time the client can come.</p><p><b>They said when to reach back out:</b> don't ask about tomorrow. Go with what they said.</p><blockquote>"Thanks for letting me know, Maria. I'll reach back out Tuesday."</blockquote><p><b>They asked for a new time:</b> book that time. Move the visit the same way as above.</p></div></div>
-      <div class="row"><div class="k"><h3>Tell the owner</h3><p>In their group chat</p></div>
-        <div class="v"><blockquote>Update: Maria cancelled Thu Nov 19 at 10 AM. I'm following up to rebook.</blockquote></div></div>
+      <div class="row"><div class="k"><h3>Tell the owner</h3><p>The bot, or their group chat</p></div>
+        <div class="v"><p>On Slack, the bot posts this under the visit once you cancel it. Not on Slack yet: post it in their group chat.</p><blockquote>Update: Maria cancelled Thu Nov 19 at 10 AM. I'm following up to rebook.</blockquote></div></div>
       <div class="row"><div class="k"><h3>Cancel the appointment</h3><p>Three dots, then Cancel</p></div>
         <div class="v"><p>On the contact, click the three dots on the visit, then <b>Cancel</b>.</p><div class="shots"><a href="img/guide-cancel-menu.jpg" target="_blank"><img src="img/guide-cancel-menu.jpg" alt="Three dots and Cancel circled" loading="lazy"></a></div></div></div>
       <div class="row"><div class="k"><h3>Stop the reminders</h3><p>Actions, then Workflows</p></div>
@@ -1194,17 +1202,82 @@ Notes: She asked to move it. Her husband will still be there.</pre><button class
   </div>
 </section>
 
+<section id="slack" hidden>
+  <header class="page-head">
+    <h1>Slack</h1>
+    <p class="lead">Slack is where our team talks, and where we talk with our clients. Each client has a private channel with us, like #valencia-construction-pros. The BuildSignals bot posts every visit there by itself, so the owner hears about it without you typing it out.</p>
+  </header>
+
+  <div class="block">
+    <h2>Is the client on Slack yet?</h2>
+    <p>We're moving clients over one at a time. Open the client's channel and look at who's in it: click the faces at the top right.</p>
+    <ul>
+      <li><b>Someone from the client is in it:</b> the bot tells them about every visit. Don't post the visit yourself, and don't post it in Sendblue too, or they get it twice.</li>
+      <li><b>Only Leo, you and the bot:</b> they haven't joined yet. Tell them the old way. See <a href="#sendblue" data-go="sendblue">Sendblue</a>.</li>
+    </ul>
+  </div>
+
+  <div class="block">
+    <h2>What the bot posts</h2>
+    <div class="tw"><table>
+      <thead><tr><th>When</th><th>What shows up in the client's channel</th></tr></thead>
+      <tbody>
+        <tr><td class="q">You set Booked&nbsp;- Confirmed</td><td>The visit, with <b>Confirmed appointment:</b> at the top and the Project and Notes from the Lead Profile. It shows up within a few minutes.</td></tr>
+        <tr><td class="q">A homeowner books online</td><td>The visit right away, with <b>New appointment (UNCONFIRMED):</b> at the top.</td></tr>
+        <tr><td class="q">You confirm someone who booked online</td><td>A reply under their post: "Update: Maria is confirmed for Thursday, Nov 19 at 10:00 AM." with the Project and Notes.</td></tr>
+        <tr><td class="q">The visit moves on the calendar</td><td>A reply under the post with the new day and time.</td></tr>
+        <tr><td class="q">The visit is cancelled</td><td>A reply under the post: "Update: Maria cancelled Thu, Nov 19 at 10:00 AM. We're following up to rebook."</td></tr>
+        <tr><td class="q">You booked it but never set Booked&nbsp;- Confirmed</td><td>After an hour it posts anyway, with <b>New appointment:</b> at the top.</td></tr>
+      </tbody>
+    </table></div>
+    <p class="caution">The bot copies the Lead Profile word for word. Fix it and take out any price before you set Booked&nbsp;- Confirmed.</p>
+  </div>
+
+  <div class="block">
+    <h2>Your part</h2>
+    <ol>
+      <li>Check the Lead Profile, then set Booked&nbsp;- Confirmed. The bot does the rest.</li>
+      <li>A few minutes later, look at the bot's post. Something wrong or missing? Reply under it with the fix.</li>
+      <li>Answer owners' messages in their channel. Keep it fast and short, like in Sendblue.</li>
+      <li>Never post a homeowner's price, and never put one client's lead in another client's channel.</li>
+      <li>Not sure? Ask Leo in #jennifer-hq.</li>
+    </ol>
+  </div>
+
+  <div class="block">
+    <h2>Channels</h2>
+    <div class="tw"><table>
+      <tbody>
+        <tr><td class="q">#jennifer-hq</td><td>You and Leo. Your links and every client's booking rules are at the top.</td></tr>
+        <tr><td class="q">#sops</td><td>How we do things, step by step.</td></tr>
+        <tr><td class="q">#team-resources</td><td>Links for the team.</td></tr>
+        <tr><td class="q">#client-onboarding</td><td>The checklist for each new client.</td></tr>
+        <tr><td class="q">One per client</td><td>Like #valencia-construction-pros. The bot posts their visits there, and the owner writes to us there. Every client's channel is in the table at the bottom of <a href="#sendblue" data-go="sendblue">Sendblue</a>.</td></tr>
+      </tbody>
+    </table></div>
+  </div>
+
+  <div class="block">
+    <h2>Turn on your notifications</h2>
+    <ol>
+      <li>Get the Slack app on your phone and sign in to Build Signals with your @buildsignals.com email.</li>
+      <li>In each client's channel, click the channel name at the top and set notifications to <b>All new messages</b>. Then you'll know right away when an owner writes.</li>
+    </ol>
+  </div>
+</section>
+
 <section id="sendblue" hidden>
   <header class="page-head">
     <h1>Sendblue</h1>
-    <p class="lead">Sendblue is the app we use to text the owners of our clients, like Brian or Eric. It works like a normal group text on your phone, but from your computer. Each client has one group chat. That's where we tell them about their visits.</p>
+    <p class="lead">Sendblue is the app we use to text the owners of our clients, like Brian or Eric. It works like a normal group text on your phone, but from your computer. We're moving every client to Slack. Until a client joins their Slack channel, their group chat is where we tell them about their visits.</p>
   </header>
 
   <div class="block">
     <h2>Easy way to remember</h2>
     <ul>
       <li><b>Homeowners (leads):</b> call and text them in the CRM.</li>
-      <li><b>Owners (clients):</b> text them in Sendblue.</li>
+      <li><b>Owners (clients):</b> Slack once they've joined their channel. Until then, text them in Sendblue.</li>
+      <li>A client joined Slack? Stop posting their visits here, or they get every visit twice.</li>
       <li>Never text a homeowner from Sendblue.</li>
       <li>Don't start new chats. If a chat is missing, tell Leo.</li>
       <li>Owners joke around in the chats. Keep it friendly.</li>
@@ -1229,7 +1302,7 @@ Notes: She asked to move it. Her husband will still be there.</pre><button class
         <p class="caution">Didn't get the test on your computer and your phone? Tell Leo.</p></div>
         <div class="shots"><a href="img/guide-sendblue-menu.jpg" target="_blank"><img src="img/guide-sendblue-menu.jpg" alt="Profile icon and Notification Settings circled" loading="lazy"></a><a href="img/guide-sendblue-notifs.jpg" target="_blank"><img src="img/guide-sendblue-notifs.jpg" alt="All leads, Inbound Message boxes, Test and Done circled" loading="lazy"></a></div></div>
 
-      <div class="step"><div class="text"><h3>3. Find the client's chat</h3><p>Click <b>Conversations</b>. Every chat has the client's name on it. Search the name, then click the chat.</p><p>A blue dot means there's a new message.</p><p class="muted">You'll see 8 client chats. Skip "Altair Residential Remodeling" (not a client anymore) and "Leo Melaye."</p></div>
+      <div class="step"><div class="text"><h3>3. Find the client's chat</h3><p>Click <b>Conversations</b>. Every chat has the client's name on it. Search the name, then click the chat.</p><p>A blue dot means there's a new message.</p><p class="muted">Skip "Leo Melaye" and the chats for companies that aren't clients anymore, like "Altair Residential Remodeling" and "Contractor 2.0."</p></div>
         <div class="shots"><a href="img/guide-sendblue-find.jpg" target="_blank"><img src="img/guide-sendblue-find.jpg" alt="Search, blue dot and a chat circled" loading="lazy"></a></div></div>
 
       <div class="step"><div class="text"><h3>4. Send a new appointment</h3><p>Do this every time you book a visit.</p>
@@ -1269,9 +1342,9 @@ Notes: She asked to move it. Her husband will still be there.</pre><p><b>The hom
 
   <div class="block">
     <h2>Where each client gets their messages</h2>
-    <p>Most clients have a Sendblue chat. A few don't. Here's where each one goes.</p>
+    <p>Every client has a Slack channel. Until someone from the client joins it, tell them the way in the last column.</p>
     <div class="tw"><table>
-      <thead><tr><th>Client</th><th>Where to tell them</th></tr></thead>
+      <thead><tr><th>Client</th><th>Slack channel</th><th>Until they join Slack</th></tr></thead>
       <tbody id="chatRows"></tbody>
     </table></div>
   </div>
@@ -1280,12 +1353,13 @@ Notes: She asked to move it. Her husband will still be there.</pre><p><b>The hom
 <section id="clients" hidden>
   <header class="page-head">
     <h1>Clients</h1>
-    <p class="lead">You start with these 14 clients. Here's each one's phone number, calendar, owner, the days they can come, and the deal in their ads right now. Only offer those days.</p>
+    <p class="lead">These are the 10 clients whose leads you call. Here's each one's phone number, calendar, owner, the days they can come, and the deal in their ads right now. Only offer those days.</p>
   </header>
 
   <div class="block">
     <h2>Quick list</h2>
-    <p class="muted">Times are the client's own time. Dream Bath, SFL Builders Group and RWS Building are Eastern, 3 hours ahead of Pacific. Punch List is Central, 2 hours ahead. Everyone else is Pacific.</p>
+    <p class="caution">Not clients anymore: Contractor 2.0, Punch List, Sakura Cucina and SFL Builders Group. A lead for one of them shows up? Don't call or book them. Ask Leo.</p>
+    <p class="muted">Times are the client's own time. Dream Bath and RWS Building are Eastern, 3 hours ahead of Pacific. Everyone else is Pacific.</p>
     <div class="tw"><table>
       <thead><tr><th>Client</th><th>Owner</th><th>Call from</th><th>Book on</th><th>Days they can come</th><th>Time zone</th></tr></thead>
       <tbody id="clientRows"></tbody>
@@ -1301,8 +1375,9 @@ Notes: She asked to move it. Her husband will still be there.</pre><p><b>The hom
     <h2>Numbers you never call from</h2>
     <p>Only use the numbers in the list above. These are old or flagged as spam:</p>
     <p class="num" style="white-space:normal">(209) 314-8310 · (213) 802-8942 · (707) 402-9871 · (817) 672-7464 · (916) 426-0592 · (916) 892-0745</p>
+    <p>Former clients' numbers too: <span class="num">(707) 366-6865</span> Contractor 2.0, <span class="num">(847) 250-4079</span> Punch List, <span class="num">(213) 799-5373</span> Sakura Cucina and <span class="num">(954) 645-7223</span> SFL Builders Group.</p>
     <p><span class="num">(209) 528-9865</span> is for texting owners only. Never call or text a lead from it.</p>
-    <p class="muted">Some clients share an area code, so always check the full number: 209 (Valencia, H. Flores, HSD), 707 (DRH, Contractor 2.0), 916 (Watkinson, MTR) and 213 (Sakura, CaliFirst).</p>
+    <p class="muted">Some clients share an area code, so always check the full number: 209 (Valencia, H. Flores, HSD) and 916 (Watkinson, MTR).</p>
   </div>
 </section>
 
@@ -1326,23 +1401,19 @@ const clips=[
 document.getElementById("clips").innerHTML=clips.map(([f,t,w,bad])=>
  `<tr><td class="q">${t}</td><td>${bad?'<span class="no">Avoid. </span>':''}${w}</td><td class="p"><div class="player" data-src="audio/${f}.mp3" data-len="${LEN[f]}"></div></td></tr>`).join("");
 
-/* One list of clients feeds the Clients page and the Sendblue table. Calendars, team members and numbers
+/* One list of clients feeds the Clients page and the Sendblue table. Dec 2, 2026: Slack channels added; Contractor 2.0, Punch List, Sakura Cucina and SFL Builders Group removed (not clients anymore). Calendars, team members and numbers
    were checked against the CRM on Nov 16, 2026; the Sendblue chats against Sendblue the same day. */
 const clients=[
- {n:"Valencia Construction Pros",who:"Brian (Rick may come too)",owner:"Brian. Rick may also come, and also gets the texts.",phone:"(209) 318-1967",cal:"Estimate Appointment - Valencia Construction Pros",team:"Valencia Construction Pros",tz:"Pacific",days:"Mon–Fri. Sat or Sun only if they can't do a weekday.",area:"Manteca. About 50 miles around.",work:"Bathroom remodels and walk-in showers.",chat:"Sendblue: <b>Valencia Construction</b>",deal:"$3,000 off if they book before Thanksgiving (Nov 26)."},
- {n:"Watkinson Construction",who:"Eric",owner:"Eric",phone:"(916) 713-5966",cal:"Estimate Appointment - Watkinson Construction",team:"Watkinson Construction",tz:"Pacific",days:"Any day, any time.",area:"Orangevale (Sacramento). About 40 miles around.",work:"Kitchen and bathroom remodels and walk-in showers, with their own crew.",chat:"Sendblue: <b>Watkinson Construction</b>",deal:"Until Thanksgiving (Nov 26): free heated floors with a full bathroom, or a free appliance upgrade with a kitchen. Seniors and veterans get an extra $500 off. The price is one fixed quote in writing, and if they finish late they pay the homeowner $100 a day."},
- {n:"Dream Bath",noZips:"44103, 44104, 44108, 44110, 44112, 44115, 44127",who:"Devin",owner:"Devin",phone:"(216) 350-1961",cal:"Schedule Your Free Bathroom Estimate - Dream Bath",team:"Dream Bath",tz:"Eastern",days:"Mon–Fri at 10:00, 2:00 or 6:00. Sat at 10:00 or 1:00. Sun at 1:00 or 5:00.",area:"Lorain, Ohio. About 50 miles around Cleveland. Check the ZIP first. <b>Don't book these 7 Cleveland ZIP codes</b> (Dream Bath asked us on Nov 25):<br>44103, 44104, 44108, 44110, 44112, 44115, 44127<br>Lead in one of them? Don't book it. Ask Leo what to tell them.",work:"Bathroom remodels and walk-in showers. Acrylic and stone only, no tile.",chat:"Sendblue: <b>Dream Bath</b>",deal:"$3,000 off if they book before Thanksgiving (Nov 26).",notes:"<b>Check the ZIP before you book.</b> Dream Bath doesn't want visits in 44103, 44104, 44108, 44110, 44112, 44115 or 44127 (see Area). Someone wants tile? Still book them: the owner can show them the other options. The calendar only shows the weekday times, so ask Leo before you book a weekend. Leads who book from the ad can land on a calendar called Schedule Your Free Estimate. The CRM moves them to Dream Bath's calendar within a few minutes by itself. Still there after 10 minutes? Tell Leo."},
- {n:"HSD Masonry",who:"Daniel (office manager: Kayla)",owner:"Daniel. The office manager is Kayla.",phone:"(209) 330-7731",cal:"Estimate Appointment - HSD Masonry",team:"HSD Masonry",tz:"Pacific",days:"Mon–Fri any time (Mon, Wed or Fri is best). Weekends at 5:00 only.",area:"Manteca. About 50 miles around, including Modesto and parts of the Bay Area (Fremont, Union City, Livermore, Danville).",work:"Concrete and masonry: driveways, patios, walkways, retaining walls, block walls, stone and outdoor kitchens. Not bathrooms.",chat:"Sendblue: <b>HSD Masonry</b>",deal:"$3,000 off if they book before Thanksgiving (Nov 26). If the form name on the contact says \"Dec 15\", they were offered $3,000 off before December 15.",notes:"Jobs about $10,000 and up. The rule of thumb is 100 for everything: at least 100 square feet of concrete or 100 feet of retaining wall. Small jobs far past Stockton aren't a fit. A 1:00 weekend visit only with Leo's OK. Not sure about a job? Ask Leo. Concrete jobs take about 5 days."},
- {n:"H. Flores Construction",who:"Huver",owner:"Huver",phone:"(209) 340-3731",cal:"H. Flores Construction",team:"H. Flores Construction",tz:"Pacific",days:"Mon–Fri only. Mornings are best. <b>Never weekends.</b>",area:"Galt. About 50 miles around (Elk Grove, Lodi, Sacramento).",work:"Bathroom remodels and walk-in showers. They do kitchens too. 25+ years in business.",chat:"Sendblue: <b>H. Flores Construction</b>",deal:"$3,000 off if they book before Dec 15. Some older ads said Oct 31: use Dec 15."},
- {n:"MTR Baths",who:"Alex",owner:"Alex",phone:"(916) 249-7175",cal:"Estimate Appointment - MTR Baths",team:"MTR Baths",tz:"Pacific",days:"Mon–Sat. <b>No Sunday.</b>",area:"West Sacramento. About 50 miles around.",work:"Walk-in tubs, walk-in showers, tub-to-shower conversions and bathroom remodels. Many leads are seniors.",chat:"Sendblue: <b>MTR Baths</b>",deal:"$3,000 off if they book before Thanksgiving (Nov 26), plus an extra discount for seniors and veterans. Don't name an amount for that one.",notes:"Some MTR leads come from Google ads on MTR's website. Your call list says Google Ads Submissions. Call them like any new lead."},
- {n:"Contractor 2.0",who:"Esteban",owner:"Esteban",phone:"(707) 366-6865",cal:"Estimate Appointment - Contractor 2.0",team:"Contractor 2.0",tz:"Pacific",days:"Mon–Fri any time. <b>No weekends.</b>",area:"Fairfield. About 50 miles around.",work:"Kitchen and bathroom remodels.",chat:"Sendblue: <b>Contractor 2.0</b>",deal:"Ask Leo."},
- {n:"DRH Construction",who:"Don",owner:"Don",phone:"(707) 640-6928",cal:"DRH Construction Free Estimate",team:"DRH Construction",tz:"Pacific",days:"Any day, any time.",area:"Fairfield. About 50 miles around.",work:"Kitchen and bathroom remodels.",chat:"Sendblue: <b>DRH Construction</b>. The CRM also texts Don when you set Booked&nbsp;- Confirmed.",deal:"$3,000 off if they book before Thanksgiving (Nov 26).",notes:"The calendar only shows Mon–Fri, 7 to 6, but Don takes any day. If they pick another time, click <b>Custom</b> in the booking box and set it."},
- {n:"Punch List",who:"Brad Hughes (or Tom Witte / David Cantor)",book:{label:"Driive first",url:"https://app.getdriive.com/book/punch-list-remodeling"},owner:"Brad Hughes. Tom Witte or David Cantor may go instead.",phone:"(847) 250-4079",cal:"Estimate Appointment - Punch List",team:"Punch List Remodeling",tz:"Central",days:"Mon–Fri, 7:30 to 3:00 Central. <b>No weekends.</b> Only times open in Driive.",area:"Morton Grove (Chicago area). About 18 miles around Des Plaines.",work:"Bathroom remodels, walk-in showers and walk-in tubs.",chat:"No group chat. The CRM emails Punch List when you set Booked&nbsp;- Confirmed.",deal:"$3,000 off if they book before Thanksgiving (Nov 26).",notes:"<b>Book in Driive first</b> at <a href=\"https://app.getdriive.com/book/punch-list-remodeling\" target=\"_blank\">app.getdriive.com/book/punch-list-remodeling</a>. Then put the same day and time on the CRM calendar. Leads who booked themselves are already on the CRM calendar: when you confirm them, book the same time in Driive too. If that time isn't open in Driive, offer the closest open time and move it on the CRM calendar.<br><b>Prices:</b> walk-in showers start around $9,500 to $10,000. Full remodels start at $15,000. Walk-in tubs start at $17,000. Don't book anyone below these. Use these instead of the $8,000 line."},
- {n:"SFL Builders Group",who:"Idan (partners Meni and Liran)",owner:"Idan Nagary is the main contact. His partners are Meni Menashe and Liran Medina.",phone:"(954) 645-7223",cal:"Estimate Appointment - SFL Builders Group",team:"SFL Builders Group",tz:"Eastern",days:"Mon–Fri, 9am to 5pm Eastern. <b>No Saturdays.</b> Sunday only if the homeowner can't do a weekday, and only with Leo's OK. They like visits set for the following week, so offer next week first.",area:"Davie, Florida (Fort Lauderdale area). All of Broward and Palm Beach counties: Fort Lauderdale, Hollywood, Pembroke Pines, Coral Springs, Boca Raton, Delray Beach, Boynton Beach, West Palm Beach. <b>Not Miami-Dade.</b>",work:"Bathrooms only: tub-to-walk-in-shower conversions, walk-in showers and full bathroom remodels. A licensed, insured and bonded general contractor. Every project gets a free 3D design. The ads run on the Bath Pal page, so homeowners may say Bath Pal.",chat:"Their chat is on WhatsApp, which Leo handles. Tell Leo whenever you book one.",deal:"$3,000 off if they book before Dec 15.",notes:"New client (Nov 2026), on a 3-visit trial, so every visit counts. <b>Prices:</b> a tub to walk-in shower starts at $6,500. A full bathroom starts at $9,500. Use these instead of the $8,000 line. <b>Time zone:</b> Florida is Eastern, 3 hours ahead of Pacific. Set the booking box to Eastern before you offer times. Financing as low as $99 a month. No small jobs (just a vanity or a faucet). <b>Both decision makers must be at the visit.</b> We don't get paid for one-leggers or the wrong person. <b>Confirmations:</b> SFL's own system texts and emails the homeowner, and our CRM sends no reminders for SFL. Tell the homeowner: \"You'll get a text and an email from SFL Builders Group to confirm.\""},
- {n:"RWS Building &amp; Remodeling",who:"Robert",owner:"Robert Stout",phone:"(845) 456-8210",cal:"Estimate Appointment - RWS Building &amp; Remodeling",team:"RWS Building and Remodeling",tz:"Eastern",days:"Mon–Fri, 9am to 1pm Eastern. Visits start at 9:00 or 11:00 and take about 90 minutes. <b>No weekends.</b> Thanksgiving week is blocked, so the first visits are Mon, Nov 30.",area:"Parts of Bergen County, New Jersey and Rockland County, New York. Only book these 41 ZIP codes, so check the ZIP first. <b>Not Paramus (07652, 07653).</b><br>Bergen: 07401, 07423, 07430, 07446, 07458, 07495, 07620, 07621, 07624, 07626, 07627, 07628, 07630, 07632, 07640, 07641, 07642, 07645, 07646, 07647, 07648, 07649, 07656, 07661, 07670, 07675, 07676, 07677<br>Rockland: 10913, 10920, 10954, 10956, 10960, 10962, 10964, 10965, 10968, 10976, 10983, 10989, 10994",work:"Tile walk-in showers. The homeowner picks out and buys the tile and fixtures, and RWS does the install. It takes about a week and comes with a 1-year warranty. The ads run on the Bath Pal page, so homeowners may say Bath Pal.",chat:"No group chat. Robert gets each visit by text, but the CRM doesn't send it yet. Tell Leo whenever you book one.",deal:"$3,000 off a custom tile walk-in shower if they book before Dec 15.",notes:"New client (Nov 2026). <b>Tile walk-in showers only.</b> A full bathroom is fine if it gets a tile walk-in shower. Acrylic, stone slabs and small jobs aren't a fit. Not sure? Ask Leo. <b>Tell them on the call:</b> they pick out and buy their own tile and fixtures, and RWS does the install. Don't promise samples. <b>Prices:</b> showers start around $12,000. Use this instead of the $8,000 line, and check their budget before you book. <b>Both decision makers must be at the visit.</b> We don't get paid if nobody's home, for one-leggers, or for the wrong kind of job. <b>Time zone:</b> New Jersey and New York are Eastern, 3 hours ahead of Pacific. Set the booking box to Eastern before you offer times. On Pacific, the 9:00 and 11:00 visits show as 6:00 and 8:00 AM."},
- {n:"Sakura Cucina",who:"Kim",owner:"Kim",phone:"(213) 799-5373",cal:"Sakura Cucina Free Estimate",team:"Leo Melaye (the only name in the list)",tz:"Pacific",days:"Mon–Sat, 10am–5pm. <b>No Sundays.</b>",area:"Los Angeles area.",work:"Kitchens with custom Italian cabinets: full remodels, cabinets only, or countertops only. The visit is a free design consultation.",chat:"Their chat is on WhatsApp, which Leo handles. The CRM texts Kim by itself. Tell Leo whenever you book one.",deal:"$3,000 off plus free under-cabinet lighting if they book before Dec 15."},
- {n:"Deluxe LifeCote",who:"Steve",book:{label:"Their Calendly",url:"https://calendly.com/darci-deluxelifecote/dlc-group"},owner:"Steve",phone:"(747) 529-7734",cal:"For now, book on <a href=\"https://calendly.com/darci-deluxelifecote/dlc-group\" target=\"_blank\" rel=\"noopener\">their Calendly</a>, not our calendar. This is temporary, until we're connected to their system.",team:"",tz:"Pacific",days:"Whatever their Calendly shows.",area:"Los Angeles, Orange County, San Diego and the Inland Empire.",work:"A coating for the outside walls of a house, used instead of paint, with a lifetime warranty. The ads run on Deluxe LifeCote's own page, and the first texts say \"Leo with Deluxe LifeCote.\" The visit is a free exterior inspection.",chat:"Their chat is on WhatsApp, which Leo handles. Tell Leo whenever you book one.",deal:"A free exterior inspection, and $3,000 off if they book before Dec 15.",notes:"New client (Nov 2026). After you book on their Calendly, set the stage to Booked - Confirmed like any booking, and tell Leo."},
- {n:"CaliFirst Remodel",who:"Eve",owner:"Eve",phone:"(213) 667-4790",cal:"Estimate Appointment - CaliFirst Remodel",team:"CaliFirst Remodel",tz:"Pacific",days:"Mon–Fri and Sunday. <b>Never Saturday.</b>",area:"Los Angeles. Fresno all the way down to San Diego.",work:"Bathrooms and walk-in showers. Their ads may say Bath Pal, or Roof Pal for roofing.",chat:"No group chat. The CRM sends the booking to CaliFirst by itself. Tell Leo too.",deal:"Ask Leo.",notes:"CaliFirst has its own call center calling the same leads. Whoever books first gets the visit, and you still get credit for yours, so call them like any lead. If they're already booked, don't call again. Roofing (Roof Pal) leads: ask Leo first."}
+ {n:"Valencia Construction Pros",slack:"valencia-construction-pros",who:"Brian (Rick may come too)",owner:"Brian. Rick may also come, and also gets the texts.",phone:"(209) 318-1967",cal:"Estimate Appointment - Valencia Construction Pros",team:"Valencia Construction Pros",tz:"Pacific",days:"Mon–Fri. Sat or Sun only if they can't do a weekday.",area:"Manteca. About 50 miles around.",work:"Bathroom remodels and walk-in showers.",chat:"Sendblue: <b>Valencia Construction</b>",deal:"$3,000 off if they book before New Year's (Jan 1)."},
+ {n:"Watkinson Construction",slack:"watkinson-construction",who:"Eric",owner:"Eric",phone:"(916) 713-5966",cal:"Estimate Appointment - Watkinson Construction",team:"Watkinson Construction",tz:"Pacific",days:"Any day, any time.",area:"Orangevale (Sacramento). About 40 miles around.",work:"Kitchen and bathroom remodels and walk-in showers, with their own crew.",chat:"Sendblue: <b>Watkinson Construction</b>",deal:"Ask Leo. The Thanksgiving deal ended Nov 26."},
+ {n:"Dream Bath",slack:"dream-bath",noZips:"44103, 44104, 44108, 44110, 44112, 44115, 44127",who:"Devin",owner:"Devin",phone:"(216) 350-1961",cal:"Schedule Your Free Bathroom Estimate - Dream Bath",team:"Dream Bath",tz:"Eastern",days:"Mon–Fri at 10:00, 2:00 or 6:00. Sat at 10:00 or 1:00. Sun at 1:00 or 5:00.",area:"Lorain, Ohio. About 50 miles around Cleveland. Check the ZIP first. <b>Don't book these 7 Cleveland ZIP codes</b> (Dream Bath asked us on Nov 25):<br>44103, 44104, 44108, 44110, 44112, 44115, 44127<br>Lead in one of them? Don't book it. Ask Leo what to tell them.",work:"Bathroom remodels and walk-in showers. Acrylic and stone only, no tile.",chat:"Sendblue: <b>Dream Bath</b>",deal:"$3,000 off if they book before New Year's (Jan 1).",notes:"<b>Check the ZIP before you book.</b> Dream Bath doesn't want visits in 44103, 44104, 44108, 44110, 44112, 44115 or 44127 (see Area). Someone wants tile? Still book them: the owner can show them the other options. The calendar only shows the weekday times, so ask Leo before you book a weekend. Leads who book from the ad can land on a calendar called Schedule Your Free Estimate. The CRM moves them to Dream Bath's calendar within a few minutes by itself. Still there after 10 minutes? Tell Leo."},
+ {n:"HSD Masonry",slack:"hsd-masonry",who:"Daniel (office manager: Kayla)",owner:"Daniel. The office manager is Kayla.",phone:"(209) 330-7731",cal:"Estimate Appointment - HSD Masonry",team:"HSD Masonry",tz:"Pacific",days:"Mon–Fri any time (Mon, Wed or Fri is best). Weekends at 5:00 only.",area:"Manteca. About 50 miles around, including Modesto and parts of the Bay Area (Fremont, Union City, Livermore, Danville).",work:"Concrete and masonry: driveways, patios, walkways, retaining walls, block walls, stone and outdoor kitchens. Not bathrooms.",chat:"Sendblue: <b>HSD Masonry</b>",deal:"$3,000 off if they book before New Year's (Jan 1). If the form name on the contact says \"Dec 15\", they were offered $3,000 off before December 15.",notes:"Jobs about $10,000 and up. The rule of thumb is 100 for everything: at least 100 square feet of concrete or 100 feet of retaining wall. Small jobs far past Stockton aren't a fit. A 1:00 weekend visit only with Leo's OK. Not sure about a job? Ask Leo. Concrete jobs take about 5 days."},
+ {n:"H. Flores Construction",slack:"h-flores-construction",who:"Huver",owner:"Huver",phone:"(209) 340-3731",cal:"H. Flores Construction",team:"H. Flores Construction",tz:"Pacific",days:"Mon–Fri only. Mornings are best. <b>Never weekends.</b>",area:"Galt. About 50 miles around (Elk Grove, Lodi, Sacramento).",work:"Bathroom remodels and walk-in showers. They do kitchens too. 25+ years in business.",chat:"Sendblue: <b>H. Flores Construction</b>",deal:"$3,000 off if they book before Dec 15. Some older ads said Oct 31: use Dec 15."},
+ {n:"MTR Baths",slack:"mtr-baths",who:"Alex",owner:"Alex",phone:"(916) 249-7175",cal:"Estimate Appointment - MTR Baths",team:"MTR Baths",tz:"Pacific",days:"Mon–Sat. <b>No Sunday.</b>",area:"West Sacramento. About 50 miles around.",work:"Walk-in tubs, walk-in showers, tub-to-shower conversions and bathroom remodels. Many leads are seniors.",chat:"Sendblue: <b>MTR Baths</b>",deal:"Ask Leo. The Thanksgiving deal ended Nov 26.",notes:"Some MTR leads come from Google ads on MTR's website. Your call list says Google Ads Submissions. Call them like any new lead."},
+ {n:"DRH Construction",slack:"drh-construction",who:"Don",owner:"Don",phone:"(707) 640-6928",cal:"DRH Construction Free Estimate",team:"DRH Construction",tz:"Pacific",days:"Any day, any time.",area:"Fairfield. About 50 miles around.",work:"Kitchen and bathroom remodels.",chat:"Sendblue: <b>DRH Construction</b>. The CRM also texts Don when you set Booked&nbsp;- Confirmed.",deal:"Ask Leo. The Thanksgiving deal ended Nov 26.",notes:"The calendar only shows Mon–Fri, 7 to 6, but Don takes any day. If they pick another time, click <b>Custom</b> in the booking box and set it."},
+ {n:"RWS Building &amp; Remodeling",slack:"rws-building-remodeling",who:"Robert",owner:"Robert Stout",phone:"(845) 456-8210",cal:"Estimate Appointment - RWS Building &amp; Remodeling",team:"RWS Building and Remodeling",tz:"Eastern",days:"Mon–Fri, 9am to 1pm Eastern. Visits start at 9:00 or 11:00 and take about 90 minutes. <b>No weekends.</b>",area:"Parts of Bergen County, New Jersey and Rockland County, New York. Only book these 41 ZIP codes, so check the ZIP first. <b>Not Paramus (07652, 07653).</b><br>Bergen: 07401, 07423, 07430, 07446, 07458, 07495, 07620, 07621, 07624, 07626, 07627, 07628, 07630, 07632, 07640, 07641, 07642, 07645, 07646, 07647, 07648, 07649, 07656, 07661, 07670, 07675, 07676, 07677<br>Rockland: 10913, 10920, 10954, 10956, 10960, 10962, 10964, 10965, 10968, 10976, 10983, 10989, 10994",work:"Tile walk-in showers. The homeowner picks out and buys the tile and fixtures, and RWS does the install. It takes about a week and comes with a 1-year warranty. The ads run on the Bath Pal page, so homeowners may say Bath Pal.",chat:"No group chat. Robert gets each visit by text, but the CRM doesn't send it yet. Tell Leo whenever you book one.",deal:"$3,000 off a custom tile walk-in shower if they book before Dec 15.",notes:"New client (Nov 2026). <b>Tile walk-in showers only.</b> A full bathroom is fine if it gets a tile walk-in shower. Acrylic, stone slabs and small jobs aren't a fit. Not sure? Ask Leo. <b>Tell them on the call:</b> they pick out and buy their own tile and fixtures, and RWS does the install. Don't promise samples. <b>Prices:</b> showers start around $12,000. Use this instead of the $8,000 line, and check their budget before you book. <b>Both decision makers must be at the visit.</b> We don't get paid if nobody's home, for one-leggers, or for the wrong kind of job. <b>Time zone:</b> New Jersey and New York are Eastern, 3 hours ahead of Pacific. Set the booking box to Eastern before you offer times. On Pacific, the 9:00 and 11:00 visits show as 6:00 and 8:00 AM."},
+ {n:"Deluxe LifeCote",slack:"deluxe-lifecote",who:"Steve",book:{label:"Their Calendly first",url:"https://calendly.com/darci-deluxelifecote/dlc-group"},owner:"Steve",phone:"(747) 529-7734",cal:"Book on <a href=\"https://calendly.com/darci-deluxelifecote/dlc-group\" target=\"_blank\" rel=\"noopener\">their Calendly</a> first, then put the same time on our calendar, Estimate Appointment - Deluxe LifeCote.",team:"",tz:"Pacific",days:"Whatever their Calendly shows.",area:"Los Angeles, Orange County, San Diego and the Inland Empire.",work:"A coating for the outside walls of a house, used instead of paint, with a lifetime warranty. The ads run on Deluxe LifeCote's own page, and the first texts say \"Leo with Deluxe LifeCote.\" The visit is a free exterior inspection.",chat:"Their chat is on WhatsApp, which Leo handles. Tell Leo whenever you book one.",deal:"A free exterior inspection, and $3,000 off if they book before Dec 15.",notes:"After you book on their Calendly, put the same time on our calendar and set the stage to Booked - Confirmed like any booking. The two times must match: if they don't, the Calendly time is the right one, so tell Leo."},
+ {n:"CaliFirst Remodel",slack:"califirst-remodel",who:"Eve",owner:"Eve",phone:"(213) 667-4790",cal:"Estimate Appointment - CaliFirst Remodel",team:"CaliFirst Remodel",tz:"Pacific",days:"Mon–Fri and Sunday. <b>Never Saturday.</b>",area:"Los Angeles. Fresno all the way down to San Diego.",work:"Bathrooms and walk-in showers. Their ads may say Bath Pal, or Roof Pal for roofing.",chat:"No group chat. The CRM sends the booking to CaliFirst by itself. Tell Leo too.",deal:"$3,000 off if they book before New Year's (Jan 1).",notes:"CaliFirst has its own call center calling the same leads. Whoever books first gets the visit, and you still get credit for yours, so call them like any lead. If they're already booked, don't call again. Roofing (Roof Pal) leads: ask Leo first."}
 ];
 const tzLabel=c=>c.tz==="Eastern"?"Eastern (3 hrs ahead)":c.tz==="Central"?"Central (2 hrs ahead)":c.tz;
 const bookOn=c=>c.book?`<a href="${c.book.url}" target="_blank" rel="noopener">${c.book.label}</a>`:"CRM calendar";
@@ -1351,10 +1422,10 @@ document.getElementById("clientRows").innerHTML=clients.map(c=>
 const kv=(k,v)=>v?`<dt>${k}</dt><dd>${v}</dd>`:"";
 document.getElementById("clientCards").innerHTML=clients.map(c=>
  `<div class="client"><div class="k"><h3>${c.n}</h3>${c.work?`<p>${c.work}</p>`:""}</div><dl class="kv">`+
- kv("Owner",c.owner)+kv("Call from",c.phone)+kv("Calendar",c.cal)+kv("Team member",c.team)+kv("Days",c.days)+kv("Time zone",tzLabel(c))+kv("Area",c.area)+kv("Tell the owner",c.chat)+kv("Deal in the ads",c.deal)+kv("Good to know",c.notes)+
+ kv("Owner",c.owner)+kv("Call from",c.phone)+kv("Calendar",c.cal)+kv("Team member",c.team)+kv("Days",c.days)+kv("Time zone",tzLabel(c))+kv("Area",c.area)+kv("Slack channel","#"+c.slack)+kv("Until they join Slack",c.chat)+kv("Deal in the ads",c.deal)+kv("Good to know",c.notes)+
  `</dl></div>`).join("");
 document.getElementById("chatRows").innerHTML=clients.map(c=>
- `<tr><td class="q">${c.n}</td><td>${c.chat}</td></tr>`).join("");
+ `<tr><td class="q">${c.n}</td><td>#${c.slack}</td><td>${c.chat}</td></tr>`).join("");
 
 const PLAY='<svg viewBox="0 0 14 14"><path d="M3 1.5v11l9.5-5.5z"/></svg>',PAUSE='<svg viewBox="0 0 14 14"><path d="M3 1.5h3v11H3zM8 1.5h3v11H8z"/></svg>';
 const fmt=t=>Math.floor(t/60)+":"+String(Math.floor(t%60)).padStart(2,"0");
