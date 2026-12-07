@@ -220,6 +220,7 @@
     <div class="stage-map-row"><span>Follow Up</span><input class="text-input sm-input" id="sm_followup" value="Follow Up"></div>
     <div class="stage-map-row"><span>Closed</span><input class="text-input sm-input" id="sm_closed" value="Closed"></div>
     <div class="stage-map-row"><span>Dead</span><input class="text-input sm-input" id="sm_dead" value="Dead"></div>
+    <div class="stage-map-hint" id="extraStageNames" style="margin-top:2px;"></div>
 
     <div class="modal-actions">
       <button type="button" class="modal-cancel" id="cancelAdd">Cancel</button>
@@ -412,16 +413,36 @@ const STAGE_MAP_FIELDS = [
   ['sm_dead', 'Dead', 'Dead']
 ];
 
+// Every client pipeline in GHL also has a "Booked - Confirmed" stage. The sync skips leads whose
+// stage has no entry in stageMap, so without this the confirmed appointments never reached the
+// dashboard (Dec 7, 2026: Beyond Baths showed 3 of its 6 leads and 0 appointments).
+const EXTRA_STAGE_DEFAULTS = { 'Booked - Confirmed': 'Booked' };
+
 let editingClientId = null;
+// The client's stored stageMap while editing. The form shows one GHL name per portal stage;
+// the other names (e.g. CaliFirst's "Showed - Billed (invoiced)") are listed under the fields
+// and kept on save.
+let editingStageMap = {};
+
+function renderExtraStageNames(){
+  const shown = new Set(STAGE_MAP_FIELDS.map(([id])=>document.getElementById(id).value.trim()));
+  const all = Object.assign({}, EXTRA_STAGE_DEFAULTS, editingClientId ? editingStageMap : {});
+  const extras = Object.entries(all).filter(([ghlName])=>!shown.has(ghlName));
+  document.getElementById('extraStageNames').textContent = extras.length
+    ? 'Also counted: ' + extras.map(([ghlName, appStage])=>`"${ghlName}" as ${appStage}`).join(', ') + '. Kept when you save.'
+    : '';
+}
 
 function openAddModal(){
   editingClientId = null;
+  editingStageMap = {};
   document.getElementById('modalTitle').textContent = 'Add a client';
   document.getElementById('confirmAdd').textContent = 'Create client';
   document.getElementById('removeClient').style.display = 'none';
   ['newName','newSub','newGhlPipeline','newDriveFolder'].forEach(id=>document.getElementById(id).value='');
   ['newAdSpend','newRevenue','newClosed','newAppts','newManualAppts'].forEach(id=>document.getElementById(id).value='0');
   STAGE_MAP_FIELDS.forEach(([id, appStage, ghlGuess])=>document.getElementById(id).value = ghlGuess);
+  renderExtraStageNames();
   document.getElementById('addError').classList.remove('show');
   document.getElementById('addModal').style.display = 'flex';
   document.getElementById('newName').focus();
@@ -449,12 +470,19 @@ async function openEditModal(clientId){
     document.getElementById('newGhlPipeline').value = c.ghlPipelineId || '';
     document.getElementById('newDriveFolder').value = c.driveFolderUrl || '';
 
-    // stored stageMap is {ghlName: appStage} - invert it back to one value per portal stage field
-    const inverted = {};
-    Object.entries(c.stageMap || {}).forEach(([ghlName, appStage])=>{ inverted[appStage] = ghlName; });
-    STAGE_MAP_FIELDS.forEach(([id, appStage, ghlGuess])=>{
-      document.getElementById(id).value = inverted[appStage] || ghlGuess;
+    // stored stageMap is {ghlName: appStage}, and a portal stage can have several GHL names
+    // ("Booked" and "Booked - Confirmed"). Show the standard name in the field when it's there;
+    // renderExtraStageNames lists the rest, and the save keeps them.
+    const namesByStage = {};
+    Object.entries(c.stageMap || {}).forEach(([ghlName, appStage])=>{
+      (namesByStage[appStage] = namesByStage[appStage] || []).push(ghlName);
     });
+    STAGE_MAP_FIELDS.forEach(([id, appStage, ghlGuess])=>{
+      const names = namesByStage[appStage] || [];
+      document.getElementById(id).value = names.includes(ghlGuess) ? ghlGuess : (names[0] || ghlGuess);
+    });
+    editingStageMap = Object.assign({}, c.stageMap || {});
+    renderExtraStageNames();
 
     document.getElementById('addModal').style.display = 'flex';
   }catch(e){
@@ -552,6 +580,12 @@ document.getElementById('confirmAdd').addEventListener('click', async ()=>{
   STAGE_MAP_FIELDS.forEach(([id, appStage])=>{
     const ghlName = document.getElementById(id).value.trim();
     if(ghlName) stageMap[ghlName] = appStage;
+  });
+  // Keep every other GHL name already mapped to a portal stage, plus the defaults. Before Dec 7, 2026
+  // a save kept only the 7 field names, so leads in the other stages dropped off the dashboard.
+  const portalStages = STAGE_MAP_FIELDS.map(([, appStage])=>appStage);
+  Object.entries(Object.assign({}, EXTRA_STAGE_DEFAULTS, editingClientId ? editingStageMap : {})).forEach(([ghlName, appStage])=>{
+    if(!(ghlName in stageMap) && portalStages.includes(appStage)) stageMap[ghlName] = appStage;
   });
 
   const confirmBtn = document.getElementById('confirmAdd');
