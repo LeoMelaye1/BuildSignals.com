@@ -20,7 +20,7 @@
   </url>
   <url>
     <loc>https://buildsignals.com/blog/</loc>
-    <lastmod>2026-12-04</lastmod>
+    <lastmod>2026-12-08</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
@@ -63,66 +63,6 @@
   <url>
     <loc>https://buildsignals.com/compare/pay-per-lead-vs-pay-per-appointment</loc>
     <lastmod>2026-12-02</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://buildsignals.com/blog/facebook-vs-google-ads-for-bathroom-remodelers</loc>
-    <lastmod>2026-12-04</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://buildsignals.com/blog/pay-per-appointment-vs-retainer-agency</loc>
-    <lastmod>2026-12-01</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://buildsignals.com/blog/what-counts-as-a-qualified-remodeling-appointment</loc>
-    <lastmod>2026-11-24</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://buildsignals.com/blog/how-much-do-bathroom-remodeling-leads-cost</loc>
-    <lastmod>2026-10-16</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://buildsignals.com/blog/exclusive-vs-shared-remodeling-leads</loc>
-    <lastmod>2026-10-14</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://buildsignals.com/blog/how-to-reduce-no-shows-for-in-home-remodeling-estimates</loc>
-    <lastmod>2026-10-13</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://buildsignals.com/blog/what-is-pay-per-appointment-lead-generation</loc>
-    <lastmod>2026-10-02</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://buildsignals.com/blog/speed-to-lead-for-remodeling-contractors</loc>
-    <lastmod>2026-10-02</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://buildsignals.com/blog/pay-per-appointment-vs-pay-per-close</loc>
-    <lastmod>2026-10-02</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://buildsignals.com/blog/how-to-get-more-kitchen-and-bathroom-remodel-leads</loc>
-    <lastmod>2026-10-02</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
@@ -189,6 +129,72 @@
   <url>
     <loc>https://buildsignals.com/solutions/walk-in-shower-leads</loc>
     <lastmod>2026-12-03</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://buildsignals.com/blog/best-ad-offers-for-bathroom-remodelers</loc>
+    <lastmod>2026-12-08</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://buildsignals.com/blog/facebook-vs-google-ads-for-bathroom-remodelers</loc>
+    <lastmod>2026-12-04</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://buildsignals.com/blog/pay-per-appointment-vs-retainer-agency</loc>
+    <lastmod>2026-12-01</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://buildsignals.com/blog/what-counts-as-a-qualified-remodeling-appointment</loc>
+    <lastmod>2026-11-24</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://buildsignals.com/blog/how-much-do-bathroom-remodeling-leads-cost</loc>
+    <lastmod>2026-10-16</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://buildsignals.com/blog/exclusive-vs-shared-remodeling-leads</loc>
+    <lastmod>2026-10-14</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://buildsignals.com/blog/how-to-reduce-no-shows-for-in-home-remodeling-estimates</loc>
+    <lastmod>2026-10-13</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://buildsignals.com/blog/what-is-pay-per-appointment-lead-generation</loc>
+    <lastmod>2026-10-02</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://buildsignals.com/blog/speed-to-lead-for-remodeling-contractors</loc>
+    <lastmod>2026-10-02</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://buildsignals.com/blog/pay-per-appointment-vs-pay-per-close</loc>
+    <lastmod>2026-10-02</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://buildsignals.com/blog/how-to-get-more-kitchen-and-bathroom-remodel-leads</loc>
+    <lastmod>2026-10-02</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
