@@ -983,6 +983,23 @@ async function ensureAnonAuth(){
   return cred.user;
 }
 
+// "Today, 4:41 PM" / "Yesterday, ..." / "Dec 5, ..." from the message's own time, in the
+// viewer's time zone. The label the sync stores is made on the server in UTC (a 4:41 PM
+// Pacific text showed as "Today, 12:41 AM" and "today" ended at 4 PM Pacific), so it's
+// only used for entries without a timestamp.
+function activityTimeLabel(ms){
+  const d = new Date(ms), now = new Date();
+  const yesterday = new Date(now); yesterday.setDate(now.getDate() - 1);
+  let h = d.getHours();
+  const ampm = h >= 12 ? 'PM' : 'AM';
+  h = h % 12 || 12;
+  const time = `${h}:${String(d.getMinutes()).padStart(2,'0')} ${ampm}`;
+  if(d.toDateString() === now.toDateString()) return `Today, ${time}`;
+  if(d.toDateString() === yesterday.toDateString()) return `Yesterday, ${time}`;
+  const months = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+  return `${months[d.getMonth()]} ${d.getDate()}, ${time}`;
+}
+
 async function loadClientData(clientId){
   const profileSnap = await db.collection('clients').doc(clientId).get();
   if(!profileSnap.exists) throw new Error('no-client');
@@ -1001,7 +1018,11 @@ async function loadClientData(clientId){
     driveFolderUrl:p.driveFolderUrl || '',
     weeklyAppts:p.weeklyAppts, weeklyDials:p.weeklyDials,
     leads: leadsSnap.docs.map(d=>({id:d.id, ...d.data()})),
-    activity: activitySnap.docs.map(d=>({id:d.id, ...d.data()}))
+    activity: activitySnap.docs.map(d=>{
+      const a = {id:d.id, ...d.data()};
+      if(typeof a.sortKey === 'number') a.time = activityTimeLabel(a.sortKey);
+      return a;
+    })
   };
   UPLOADS[clientId] = uploadsSnap.docs.map(d=>({id:d.id, ...d.data()}));
 }
