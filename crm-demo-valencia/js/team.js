@@ -505,6 +505,7 @@ const XY = ([lat, lon]) => [Math.round((lon + 121.62) * 560), Math.round((38.2 -
 const minClock = m => { const h = Math.floor(m / 60), mm = m % 60; return `${h % 12 || 12}:${String(mm).padStart(2, '0')} ${h < 12 ? 'AM' : 'PM'}`; };
 function crewNow(c){
   const since = clockToMin(c.since), now = minutesNow();
+  if (isWeekend(today())) return {status:'off', hours:0};
   if (c.status === 'out' || since == null) return {status:'out', hours:0};
   if (now < since) return {status:'pre', hours:0};
   const end = 15 * 60 + 30 + Math.floor(VD.rnd(c.name + '|out') * 4) * 10;
@@ -514,26 +515,26 @@ function crewNow(c){
 const crewHours = c => crewNow(c).hours;
 function viewCrew(){
   const cs = S.crew.map(c => Object.assign({c}, crewNow(c)));
-  const on = cs.filter(x => x.status === 'in'), drive = cs.filter(x => x.status === 'drive'), done = cs.filter(x => x.status === 'done'), out = cs.filter(x => x.status === 'out' || x.status === 'pre');
+  const on = cs.filter(x => x.status === 'in'), drive = cs.filter(x => x.status === 'drive'), done = cs.filter(x => x.status === 'done'), out = cs.filter(x => x.status === 'out' || x.status === 'pre' || x.status === 'off'), dayOff = isWeekend(today()) ? (isHoliday(today()) ? 'Holiday' : 'Weekend') : '';
   const hours = cs.reduce((a, x) => a + x.hours, 0);
   const kpis = `<div class="kpis k4">
     <div class="kpi"><div class="k">On site</div><div class="v">${on.length}</div><div class="d">${done.length && !on.length && !drive.length ? 'Everyone clocked out for the day' : 'Clocked in at a job'}</div></div>
     <div class="kpi"><div class="k">Driving</div><div class="v">${drive.length}</div><div class="d">Location from their phones</div></div>
-    <div class="kpi"><div class="k">Not clocked in</div><div class="v">${out.length}</div><div class="d">${esc(out.map(x => x.c.name + (x.c.note ? ', ' + x.c.note.toLowerCase() : '')).join('; ') || 'Everyone is in')}</div></div>
+    <div class="kpi"><div class="k">Not clocked in</div><div class="v">${out.length}</div><div class="d">${dayOff ? dayOff + ', no crews scheduled' : esc(out.map(x => x.c.name + (x.c.note ? ', ' + x.c.note.toLowerCase() : '')).join('; ') || 'Everyone is in')}</div></div>
     <div class="kpi"><div class="k">Hours today</div><div class="v">${hours.toFixed(1)}</div><div class="d">${money(cs.reduce((a, x) => a + x.hours * x.c.rate, 0))} in labor</div></div>
   </div>`;
   const rows = cs.map(({c, status, hours, outAt}) => {
-    const j = jobById(c.job);
-    const lab = {in:{label:'On site', cls:'ok'}, drive:{label:'Driving', cls:'warn'}, done:{label:'Clocked out', cls:'mute'}, pre:{label:'Not clocked in yet', cls:'mute'}, out:{label: c.note || 'Not clocked in', cls:'mute'}}[status];
+    const j = status === 'off' ? null : jobById(c.job);
+    const lab = {in:{label:'On site', cls:'ok'}, drive:{label:'Driving', cls:'warn'}, done:{label:'Clocked out', cls:'mute'}, pre:{label:'Not clocked in yet', cls:'mute'}, out:{label: c.note || 'Not clocked in', cls:'mute'}, off:{label:'Off today', cls:'mute'}}[status];
     const otw = j && (status === 'drive' || status === 'pre') ? `<button class="btn secondary sm" data-act="otw" data-job="${j.id}" data-crew="${esc(c.name)}">${ic('truck')}On the way</button>` : '';
-    return `<tr><td class="first"><b>${esc(c.name)}</b><span class="s">${esc(c.role)}</span></td><td class="nw">${st(lab)}</td><td>${j ? `<a class="link" href="#/team/job/${j.id}">${esc(jobLabel(j))}</a><span class="s">${esc(j.client.town)}</span>` : '<span class="faint">No job today</span>'}</td><td class="nw">${status === 'done' ? esc(c.since) + ' to ' + esc(outAt) : status === 'out' || status === 'pre' ? '' : esc(c.since)}</td><td class="num">${hours.toFixed(1)}</td><td class="last">${otw}</td></tr>`;
+    return `<tr><td class="first"><b>${esc(c.name)}</b><span class="s">${esc(c.role)}</span></td><td class="nw">${st(lab)}</td><td>${j ? `<a class="link" href="#/team/job/${j.id}">${esc(jobLabel(j))}</a><span class="s">${esc(j.client.town)}</span>` : '<span class="faint">No job today</span>'}</td><td class="nw">${status === 'done' ? esc(c.since) + ' to ' + esc(outAt) : status === 'out' || status === 'pre' || status === 'off' ? '' : esc(c.since)}</td><td class="num">${hours.toFixed(1)}</td><td class="last">${otw}</td></tr>`;
   }).join('');
   const roads = [['Lodi', 'Stockton', 'Manteca', 'Ripon', 'Salida', 'Modesto', 'Ceres', 'Turlock'], ['Lodi', 'Stockton', 'Lathrop', 'Tracy'], ['Mountain House', 'Tracy'], ['Manteca', 'Escalon', 'Oakdale'], ['Modesto', 'Riverbank', 'Oakdale']];
   const roadSVG = roads.map(r => `<polyline points="${r.map(t => XY(TOWNS[t]).join(',')).join(' ')}" fill="none" stroke="#E2E5E3" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>`).join('');
   const byTown = {};
   cs.filter(x => x.status === 'in' || x.status === 'drive' || x.status === 'done').forEach(x => { (byTown[x.c.town] = byTown[x.c.town] || []).push(x); });
   const k = window.innerWidth < 700 ? 1.7 : 1;
-  const towns = Object.keys(TOWNS).map(t => { const [x, y] = XY(TOWNS[t]), pinned = !!byTown[t]; return `<circle cx="${x}" cy="${y}" r="${3 * k}" fill="#B9C1BD"/>` + (k > 1 && !pinned ? '' : `<text x="${x + (pinned ? 22 * k : 8)}" y="${y + 5 * k}" font-size="${15 * k}" fill="${pinned ? '#17201E' : '#7A8481'}" font-weight="${pinned ? 600 : 400}" font-family="Inter, sans-serif">${t}</text>`); }).join('');
+  const towns = Object.keys(TOWNS).map(t => { const [x, y] = XY(TOWNS[t]), pinned = !!byTown[t]; return `<circle cx="${x}" cy="${y}" r="${3 * k}" fill="#B9C1BD"/>` + (k > 1 && !pinned && Object.keys(byTown).length ? '' : `<text x="${x + (pinned ? 22 * k : 8)}" y="${y + 5 * k}" font-size="${15 * k}" fill="${pinned ? '#17201E' : '#7A8481'}" font-weight="${pinned ? 600 : 400}" font-family="Inter, sans-serif">${t}</text>`); }).join('');
   const pins = Object.keys(byTown).map(t => { const [x, y] = XY(TOWNS[t]), xs = byTown[t], dr = xs.some(x => x.status === 'drive'), live = xs.some(x => x.status !== 'done'), fill = dr ? '#F4B638' : live ? '#1E3432' : '#9AA6A2'; return `<g data-tip="${esc(t + ': ' + xs.map(x => x.c.name + (x.status === 'done' ? ' (clocked out)' : '')).join(', '))}"><circle cx="${x}" cy="${y}" r="${16 * k}" fill="${fill}" stroke="#fff" stroke-width="${3 * k}"/><text x="${x}" y="${y + 5 * k}" text-anchor="middle" font-size="${14 * k}" font-weight="700" fill="${dr ? '#162725' : '#fff'}" font-family="Inter, sans-serif">${xs.length}</text></g>`; }).join('');
   const P = Object.keys(TOWNS).map(t => XY(TOWNS[t])), mx = Math.min(...P.map(p => p[0])) - 24 * k, my = Math.min(...P.map(p => p[1])) - 28 * k, vw = Math.max(...P.map(p => p[0])) - mx + 130 * k, vh = Math.max(...P.map(p => p[1])) - my + 30 * k;
   const wk = []; const t0 = dParse(today()); const mon = new Date(t0); mon.setDate(t0.getDate() - ((t0.getDay() + 6) % 7));

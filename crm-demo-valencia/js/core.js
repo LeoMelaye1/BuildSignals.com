@@ -10,7 +10,8 @@ let S = null;
 
 function loadState(){
   try { S = JSON.parse(localStorage.getItem(STORE)); } catch(e){ S = null; }
-  if (!S || S.v !== 2) { S = VD.seed(); saveState(); }
+  /* Sample data is dated from today, so a new day starts fresh instead of showing yesterday as today. */
+  if (!S || S.v !== 2 || S.day !== today()) { S = VD.seed(); S.day = today(); saveState(); }
 }
 function saveState(){
   try { localStorage.setItem(STORE, JSON.stringify(S)); }
@@ -168,7 +169,7 @@ function logEvent(j, e){ (j.events = j.events || []).push(Object.assign({t:nowIs
 /* ---------- Activity feed ---------- */
 function jobEvents(j){
   const who = j.client.first, pm = j.pm || 'Brian', ev = [];
-  ev.push({t:dateAt(jobStart(j), 9, 0), sys:true, kind:'sys', title: j.fromDeal ? 'Job created from the GoHighLevel deal' : 'Job created', text:`Sold by ${j.rep}. Lead source: ${j.source || 'Website'}.`, shared:false});
+  ev.push({t:j.createdAt || dateAt(jobStart(j), 9, 0), sys:true, kind:'sys', title: j.fromDeal ? 'Job created from the GoHighLevel deal' : 'Job created', text:`Sold by ${j.rep}. Lead source: ${j.source || 'Website'}.`, shared:false});
   j.phases.forEach((p, i) => { if (i > 0 && p.status === 'done' && (p.days || p.doneAt)) ev.push({t: p.doneAt || dateAt(phaseEnd(p), 16, 30), kind:'phase', by:pm, title:`marked ${p.name} complete`, shared:true}); });
   j.log.forEach(l => ev.push({t:l.t, kind:'log', by:l.by, title:'posted a daily log', text:l.text, photos:l.photos, videos:l.videos, meta:[l.weather, l.crew && l.crew.length ? 'On site: ' + l.crew.join(', ') : ''].filter(Boolean).join(' · '), shared:l.shared}));
   j.invoices.forEach(i => {
@@ -182,7 +183,8 @@ function jobEvents(j){
   j.msgs.forEach(m => { if (m.from === 'client') ev.push({t:m.t, kind:'msg', by:who, client:true, title:'sent a text', text:m.text, shared:true}); });
   (j.events || []).forEach(e => ev.push(e));
   ev.forEach(e => { e.job = j.id; });
-  return ev.sort((a, b) => b.t.localeCompare(a.t));
+  const now = nowIso();
+  return ev.filter(e => e.t <= now).sort((a, b) => b.t.localeCompare(a.t));
 }
 function allEvents(){ return S.jobs.reduce((a, j) => a.concat(jobEvents(j)), []).sort((a, b) => b.t.localeCompare(a.t)); }
 function evMark(e){

@@ -18,7 +18,9 @@ function holidays(y){
 const HOL = {};
 function isWk(d){ const n = new Date(d + 'T12:00:00').getDay(), y = +d.slice(0, 4); return n === 0 || n === 6 || (HOL[y] = HOL[y] || holidays(y)).includes(d); }
 function addWork(d, n){ let x = d, k = Math.abs(n); const st = n < 0 ? -1 : 1; while (k > 0) { x = shift(x, st); if (!isWk(x)) k--; } return x; }
-function isoW(off){ return off === 0 ? iso(0) : addWork(iso(0), off); }
+/* The last working day on or before today: on a weekend or holiday the crew's latest work is from the day before. */
+function base(){ const t = iso(0); return isWk(t) ? addWork(t, -1) : t; }
+function isoW(off){ const b = base(); return off === 0 ? b : addWork(b, off); }
 function atw(off, h, m){ const d = new Date(isoW(off) + 'T12:00:00'); d.setHours(h, m || 0, 0, 0); return d.toISOString(); }
 function wd(off){ const d = new Date(); d.setDate(d.getDate() + off); return d.toLocaleDateString('en-US', {weekday:'long'}); }
 function hash(s){ let h = 2166136261; for (let i = 0; i < s.length; i++) { h ^= s.charCodeAt(i); h = Math.imul(h, 16777619); } return (h >>> 0) / 4294967295; }
@@ -85,7 +87,7 @@ const SERVICES = {
 /* Phase list where phase `active` started `daysInto` days ago. */
 function phases(service, active, daysInto, complete){
   const p = SERVICES[service].phases, st = [];
-  st[active] = daysInto ? addWork(iso(0), -daysInto) : iso(0);
+  st[active] = daysInto ? addWork(base(), -daysInto) : base();
   for (let i = active - 1; i >= 0; i--) st[i] = addWork(st[i + 1], -p[i][1]);
   for (let i = active + 1; i < p.length; i++) st[i] = addWork(st[i - 1], p[i - 1][1]);
   return p.map(([name, days], i) => ({name, start: st[i], days, status: i < active ? 'done' : (i === active ? (complete ? 'done' : 'active') : 'todo')}));
@@ -226,7 +228,7 @@ function seed(){
       {from:'client', text:'It looks amazing. Can we do the walkthrough tomorrow after work?', t:at(-1,19,2)},
       {from:'brian', text:'4:30 tomorrow works. Ricardo will meet you there with the punch list.', t:at(-1,19,20)}
     ],
-    tasks:[{id:'t1', text:'Final walkthrough with Priya, 4:30 PM', due:isoW(0), who:'Ricardo', done:false}],
+    tasks:[{id:'t1', text:'Final walkthrough with Priya, 4:30 PM', due:iso(0), who:'Ricardo', done:false}],
     over:null
   });
 
@@ -250,7 +252,7 @@ function seed(){
       {id:'i6', name:'Final payment', amount:22500, phase:8, status:'scheduled'}
     ],
     msgs:[{from:'client', text:'Karen asked if the window over the sink can be a little wider.', t:at(-3,16,2)}],
-    tasks:[{id:'t1', text:'Price a wider kitchenette window for Karen', due:isoW(0), who:'Brian', done:false}],
+    tasks:[{id:'t1', text:'Price a wider kitchenette window for Karen', due:iso(0), who:'Brian', done:false}],
     over:{'School & impact fees':1.12}
   });
 
@@ -343,7 +345,7 @@ function seed(){
     j.cos.forEach(c => docs.push({o:c, d:c.date}));
     j.invoices.forEach(i => {
       const b = billDate(j, i);
-      if (i.status === 'paid') { i.issued = b; i.paidOn = i.phase <= 0 ? b : shift(b, 2 + Math.floor(hash(j.id + i.id) * 4)); if (i.paidOn > iso(0)) i.paidOn = iso(0); }
+      if (i.status === 'paid') { i.issued = b; i.paidOn = i.phase <= 0 ? b : shift(b, 2 + Math.floor(hash(j.id + i.id) * 4)); if (i.paidOn > iso(0)) i.paidOn = iso(0); while (isWk(i.paidOn)) i.paidOn = shift(i.paidOn, -1); if (i.paidOn < i.issued) i.paidOn = i.issued; }
       else if (i.status === 'due') { i.issued = b; i.due = shift(b, 3); }
       else i.issued = null;
       if (i.issued) docs.push({o:i, d:i.issued});
@@ -404,6 +406,20 @@ function seed(){
     {name:'Tomas G.', role:'Framing lead', access:'Field', email:'', phone:'(209) 555-0313'},
     {name:'Andre L.', role:'Hardscape lead', access:'Field', email:'', phone:'(209) 555-0314'}
   ];
+
+  // Nothing is dated later than right now: today's crew logs only show up once they would have been posted.
+  const nowT = new Date().toISOString();
+  J.forEach(j => {
+    const late = j.log.filter(l => l.t > nowT);
+    if (late.length) {
+      const pics = new Set([].concat(...late.map(l => l.photos || [])));
+      j.log = j.log.filter(l => l.t <= nowT);
+      j.photos = j.photos.filter(p => !(pics.has(p.src) && p.date >= isoW(0)));
+    }
+    j.msgs = j.msgs.filter(m => m.t <= nowT);
+    if (j.events) j.events = j.events.filter(e => e.t <= nowT);
+  });
+  deals.forEach(d => { if (d.soldAt > nowT) d.soldAt = new Date(Date.parse(d.soldAt) - DAY).toISOString(); });
 
   return {v:2, jobs:J, deals, crew, appts, users, extraCash:0, extraSales:0, extraSold:0, nextNo:1047, portalJob:'j1041', notesSeen:false};
 }

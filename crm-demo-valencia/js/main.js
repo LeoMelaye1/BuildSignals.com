@@ -98,7 +98,7 @@ function createJob(o){
   const no = String(S.nextNo++), svc = VD.SERVICES[o.service], start = today();
   let d = onWork(start);
   const phases = svc.phases.map(([name, days], i) => { const p = {name, start: i === 0 ? start : d, days, status: i === 0 ? 'done' : i === 1 ? 'active' : 'todo'}; if (i > 0) d = addWork(d, days); return p; });
-  const j = {id:'j' + no, no, service:o.service, title:TITLE_WORD[o.service], project:o.project || PROJECT_WORD[o.service], base:o.amount, margin:0.27,
+  const j = {id:'j' + no, no, createdAt:nowIso(), service:o.service, title:TITLE_WORD[o.service], project:o.project || PROJECT_WORD[o.service], base:o.amount, margin:0.27,
     client:{first:o.first, last:o.last, phone:o.phone, email:o.email || '', address:o.address, town:o.town, zip:o.zip || ''},
     rep:o.rep, pm:'Brian', crew:[], cover:null, source:o.source, fromDeal:!!o.fromDeal, notes:o.notes || [],
     phases, log:[], photos:[], cos:[], invoices:[], msgs:[], events:[], over:null,
