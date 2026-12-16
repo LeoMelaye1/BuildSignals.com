@@ -4,6 +4,13 @@
 <meta charset="UTF-8"/>
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover"/>
 <title>BuildSignals — Client Portal</title>
+<link rel="manifest" href="/portal.webmanifest">
+<link rel="apple-touch-icon" href="/portal-icon-180.png">
+<meta name="theme-color" content="#0B5FFF">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="BuildSignals">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600;700&display=swap" rel="stylesheet">
@@ -26,6 +33,60 @@
     --sh-3:0 30px 70px rgba(0,0,0,.14), 0 10px 24px rgba(0,0,0,.06);
   }
   *{margin:0;padding:0;box-sizing:border-box;}
+  /* ---------- appointments, briefs, team, launch plan (Dec 16 2026) ---------- */
+  .role-rep .owner-only{display:none !important;}
+  .ap-day{font-size:11.5px; font-weight:700; letter-spacing:.06em; text-transform:uppercase; color:var(--ink-muted); padding:14px 22px 6px;}
+  .ap-row{display:flex; align-items:center; gap:14px; padding:12px 22px; border-top:1px solid var(--border);}
+  .ap-time{min-width:64px; font-family:'JetBrains Mono',monospace; font-size:13px; font-weight:700;}
+  .ap-main{flex:1; min-width:0;}
+  .ap-name{font-size:14.5px; font-weight:700;}
+  .ap-meta{font-size:12.5px; color:var(--ink-muted); white-space:nowrap; overflow:hidden; text-overflow:ellipsis;}
+  .ap-btn{padding:8px 12px; border-radius:10px; font-size:12.5px; font-weight:700; background:var(--signal-dim); color:var(--signal-deep); white-space:nowrap;}
+  .ap-btn.ghost{background:var(--surface-2); color:var(--ink-2);}
+  .ap-btn.ok{background:var(--success-dim); color:var(--success);}
+  .ap-btn.no{background:var(--danger-dim); color:var(--danger);}
+  .ap-btn.sold{background:var(--gold-dim); color:var(--gold-deep);}
+  .ap-btn[disabled]{opacity:.5;}
+  .ap-actions{display:flex; gap:6px; flex-wrap:wrap; justify-content:flex-end;}
+  .ap-tag{display:inline-block; font-size:11px; font-weight:700; padding:2px 8px; border-radius:20px; margin-left:6px; vertical-align:1px;}
+  .ap-tag.wait{background:var(--gold-dim); color:var(--gold-deep);}
+  .ap-tag.done{background:var(--success-dim); color:var(--success);}
+  .ap-tag.bad{background:var(--danger-dim); color:var(--danger);}
+  .ap-empty{padding:16px 22px 22px; font-size:13.5px; color:var(--ink-muted);}
+  .ap-section{font-size:13px; font-weight:700; padding:16px 22px 2px; color:var(--ink);}
+  .ap-section span{font-weight:500; color:var(--ink-muted);}
+  @media(max-width:600px){ .ap-row:has(.many){flex-wrap:wrap;} .ap-row{padding:12px 16px;} .ap-actions.many{width:100%; justify-content:flex-start;} .ap-day,.ap-section,.ap-empty{padding-left:16px;} }
+  .sheet-overlay{position:fixed; inset:0; background:rgba(0,0,0,.35); z-index:600; display:flex; align-items:flex-end; justify-content:center;}
+  @media(min-width:700px){ .sheet-overlay{align-items:center;} }
+  .sheet{background:var(--surface); width:100%; max-width:560px; max-height:88vh; overflow-y:auto; border-radius:22px 22px 0 0; padding:24px 22px calc(24px + env(safe-area-inset-bottom)); box-shadow:var(--sh-3);}
+  @media(min-width:700px){ .sheet{border-radius:22px;} }
+  .sheet h2{font-size:20px; font-weight:800; letter-spacing:-0.02em;}
+  .sheet .when{font-size:14px; color:var(--ink-2); margin:4px 0 16px; font-weight:600;}
+  .sheet .facts{display:flex; flex-direction:column; gap:8px; margin-bottom:18px;}
+  .sheet .facts a{display:flex; gap:10px; align-items:center; text-decoration:none; font-size:14px; font-weight:600; color:var(--signal-deep); background:var(--signal-dim); padding:11px 14px; border-radius:12px;}
+  .sheet h3{font-size:12px; font-weight:700; letter-spacing:.06em; text-transform:uppercase; color:var(--ink-muted); margin:16px 0 6px;}
+  .sheet ul{padding-left:18px; font-size:14px; line-height:1.55; color:var(--ink-2);}
+  .sheet .src{font-size:12px; color:var(--ink-faint); margin-top:18px;}
+  .sheet-actions{display:flex; gap:8px; margin-top:20px; flex-wrap:wrap;}
+  .sheet-actions button,.sheet-actions a{flex:1; min-width:140px; text-align:center; padding:13px; border-radius:12px; font-size:14px; font-weight:700; text-decoration:none;}
+  .btn-primary{background:var(--signal); color:#fff !important;}
+  .btn-plain{background:var(--surface-2); color:var(--ink) !important;}
+  .tm-row{display:flex; align-items:center; gap:12px; padding:11px 22px; border-top:1px solid var(--border); font-size:14px;}
+  .tm-row .who{flex:1;} .tm-row .who b{font-weight:700;} .tm-row .who span{display:block; font-size:12px; color:var(--ink-muted);}
+  .tm-form{display:flex; gap:8px; padding:14px 22px 20px; flex-wrap:wrap;}
+  .tm-form input{flex:1; min-width:140px; padding:11px 12px; border-radius:10px; border:1.5px solid var(--border-strong); font-size:14px;}
+  .tm-new{margin:0 22px 18px; padding:14px; border-radius:12px; background:var(--success-dim); font-size:13.5px; line-height:1.5;}
+  .tm-new code{font-family:'JetBrains Mono',monospace; font-size:12.5px; word-break:break-all;}
+  .lp-steps{list-style:none; padding:6px 22px 4px;}
+  .lp-steps li{display:flex; gap:10px; align-items:center; padding:7px 0; font-size:14px;}
+  .lp-box{width:20px; height:20px; border-radius:6px; border:1.5px solid var(--border-strong); display:flex; align-items:center; justify-content:center; flex-shrink:0;}
+  .lp-steps li.done .lp-box{background:var(--success); border-color:var(--success); color:#fff;}
+  .lp-steps li.done span{color:var(--ink-muted); text-decoration:line-through;}
+  .lp-fb{margin:8px 22px 20px; padding:14px 16px; border-radius:12px; background:var(--surface-2); font-size:13.5px; line-height:1.55;}
+  .lp-fb b{font-weight:700;} .lp-fb ol{padding-left:18px; margin:4px 0 10px;}
+  .install-card{display:flex; gap:14px; align-items:center; padding:16px 20px;}
+  .install-card img{width:44px; height:44px; border-radius:11px;}
+  .install-card .txt{flex:1; font-size:13.5px; line-height:1.45;} .install-card .txt b{display:block; font-size:14.5px;}
   html{-webkit-text-size-adjust:100%;}
   body{
     font-family:'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;
@@ -535,11 +596,11 @@
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="9" rx="1.5"/><rect x="14" y="3" width="7" height="5" rx="1.5"/><rect x="14" y="12" width="7" height="9" rx="1.5"/><rect x="3" y="16" width="7" height="5" rx="1.5"/></svg>
       <span>Overview</span>
     </button>
-    <button data-tab="rewards" onclick="switchTab('rewards')">
+    <button data-tab="rewards" class="owner-only" onclick="switchTab('rewards')">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="8" width="18" height="13" rx="1.5"/><path d="M3 12h18"/><path d="M12 8v13"/><path d="M12 8c-1.7 0-3.2-1.4-3.2-3.1S9.7 2 11.3 2c1.6 2 .7 6-1.3 6z"/><path d="M12 8c1.7 0 3.2-1.4 3.2-3.1S14.3 2 12.7 2c-1.6 2-.7 6 1.3 6z"/></svg>
       <span>Rewards</span>
     </button>
-    <button data-tab="upload" onclick="switchTab('upload')">
+    <button data-tab="upload" class="owner-only" onclick="switchTab('upload')">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 15v3a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-3"/><path d="M7 9l5-5 5 5"/><path d="M12 4v13"/></svg>
       <span>Upload</span>
     </button>
@@ -553,7 +614,20 @@
     <h1 class="page-title" id="ovClientName">First Priority Home Solutions</h1>
     <p class="page-sub" id="ovClientSub">Windows &amp; roofing campaign · client since Feb 2026</p>
 
-    <div class="range-row">
+    <div class="card" id="apptCard">
+      <div class="card-head">
+        <div>
+          <div class="card-title">Appointments</div>
+          <div class="card-title-sub" id="apptSub">Tap Brief before you go: what they want, what they asked, what we promised</div>
+        </div>
+      </div>
+      <div id="apptBody"><div class="ap-empty">Loading appointments...</div></div>
+    </div>
+
+    <div id="launchSlot" class="owner-only"></div>
+    <div id="installSlot"></div>
+
+    <div class="range-row owner-only">
       <div class="range-selector" id="rangeSelector">
         <button type="button" class="range-pill active" data-range="all">All Time</button>
         <button type="button" class="range-pill" data-range="30">Last 30 Days</button>
@@ -563,7 +637,7 @@
       <div class="range-caption" id="rangeCaption">Showing all-time totals, including your starting numbers from before the portal began tracking.</div>
     </div>
 
-    <div class="stat-grid">
+    <div class="stat-grid owner-only">
       <div class="stat-card money">
         <div class="stat-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v20M17 6.5c0-2-2.2-3.5-5-3.5s-5 1.6-5 3.6c0 4.4 10 2.2 10 6.6 0 2-2.2 3.6-5 3.6s-5-1.5-5-3.5"/></svg></div>
         <div class="stat-label">Total Revenue Generated</div>
@@ -586,7 +660,7 @@
       </div>
     </div>
 
-    <div class="card">
+    <div class="card owner-only">
       <button type="button" class="card-head accordion-toggle activity-toggle" id="activityToggle" data-target="activityAccordionBody" aria-expanded="false">
         <div>
           <div class="card-title">Activity Log</div>
@@ -612,7 +686,7 @@
       </div>
     </div>
 
-    <div class="card">
+    <div class="card owner-only">
       <div class="card-head">
         <div>
           <div class="card-title">Your Leads &amp; Deals</div>
@@ -636,6 +710,22 @@
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18l6-6-6-6"/></svg>
         </button>
       </div>
+    </div>
+
+    <div class="card owner-only" id="teamCard">
+      <div class="card-head">
+        <div>
+          <div class="card-title">Your team</div>
+          <div class="card-title-sub">Give a sales rep their own login: they see their appointments and briefs, not your numbers</div>
+        </div>
+      </div>
+      <div id="teamBody"><div class="ap-empty">Loading...</div></div>
+      <div id="teamNew"></div>
+      <form class="tm-form" id="teamForm">
+        <input id="tmName" placeholder="Rep's name" autocomplete="off" required>
+        <input id="tmPhone" placeholder="Rep's cell (optional)" inputmode="tel" autocomplete="off">
+        <button class="ap-btn" type="submit" id="tmAdd">Add rep</button>
+      </form>
     </div>
 
   </section>
@@ -973,6 +1063,8 @@ let CLIENTS = {};
 let UPLOADS = {};
 let activeClientId = null;
 let currentAccessCode = null;
+let currentRole = 'owner';
+let currentMemberName = '';
 
 /* ============================================================
    FIREBASE — anonymous auth + data loading
@@ -1005,7 +1097,8 @@ async function loadClientData(clientId){
   if(!profileSnap.exists) throw new Error('no-client');
   const p = profileSnap.data();
 
-  const [leadsSnap, activitySnap, uploadsSnap] = await Promise.all([
+  const [apptSnap, leadsSnap, activitySnap, uploadsSnap] = await Promise.all([
+    db.collection('clients').doc(clientId).collection('appointments').where('startMs','>=',Date.now()-21*86400000).get().catch(()=>({docs:[]})),
     db.collection('clients').doc(clientId).collection('leads').get(),
     db.collection('clients').doc(clientId).collection('activity').orderBy('sortKey','desc').limit(300).get(),
     db.collection('clients').doc(clientId).collection('uploads').orderBy('sortKey','desc').get()
@@ -1017,6 +1110,8 @@ async function loadClientData(clientId){
     manualApptAdjustment:p.manualApptAdjustment || 0,
     driveFolderUrl:p.driveFolderUrl || '',
     weeklyAppts:p.weeklyAppts, weeklyDials:p.weeklyDials,
+    tz:p.tz || 'America/Los_Angeles', onboarding:p.onboarding || null, hasCalendar:!!p.ghlCalendarId, apptSyncAt:p.apptSyncAt || 0, isTest:!!p.isTest,
+    appointments: apptSnap.docs.map(d=>({id:d.id, ...d.data()})),
     leads: leadsSnap.docs.map(d=>({id:d.id, ...d.data()})),
     activity: activitySnap.docs.map(d=>{
       const a = {id:d.id, ...d.data()};
@@ -1073,6 +1168,8 @@ async function tryAccessCode(raw){
       return;
     }
     const clientId = codeSnap.data().clientId;
+    currentRole = codeSnap.data().role || 'owner';
+    currentMemberName = codeSnap.data().name || '';
     await loadClientData(clientId);
     activeClientId = clientId;
     currentAccessCode = code;
@@ -1086,12 +1183,23 @@ async function tryAccessCode(raw){
 }
 
 function unlockApp(){
+  document.body.classList.toggle('role-rep', currentRole === 'rep');
+  // Keep the code in the address bar, so "Add to Home Screen" saves a link that opens straight in
+  // (a home-screen app on iPhone doesn't share Safari's saved code).
+  try{ history.replaceState(null, '', location.pathname + '?code=' + encodeURIComponent(currentAccessCode) + location.hash); }catch(e){}
   document.getElementById('accessGate').style.display = 'none';
   document.getElementById('mainApp').style.display = 'block';
   document.getElementById('clientNameDisplay').textContent = CLIENTS[activeClientId].name;
   document.title = CLIENTS[activeClientId].name + ' — BuildSignals Portal';
   renderOverview();
   renderUploads();
+  renderAppointments();
+  renderLaunchPlan();
+  renderInstall();
+  if(currentRole === 'owner') loadTeam();
+  if(currentRole === 'rep'){
+    document.getElementById('ovClientSub').textContent = (currentMemberName ? currentMemberName + ', here are' : 'Here are') + ' the appointments for ' + CLIENTS[activeClientId].name + '. Tap Brief before you go.';
+  }
   setTimeout(positionIndicator, 60);
 }
 
@@ -1784,6 +1892,239 @@ function showToast(msg){
   t.classList.add('show');
   clearTimeout(toastTimer);
   toastTimer = setTimeout(()=>t.classList.remove('show'), 2600);
+}
+
+/* ============================================================
+   APPOINTMENTS, BRIEFS, OUTCOMES, TEAM, LAUNCH PLAN, INSTALL (Dec 16 2026)
+   Appointments come from the client's GHL calendar (syncAppointments, every 5 min).
+   Writes go through portalRequests/{id}: a server trigger checks the access code, updates
+   GHL and answers on the same doc.
+   ============================================================ */
+function esc(s){ return String(s==null?'':s).replace(/[&<>"']/g, ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch])); }
+function tzFmt(ms, tz, opts){ return new Intl.DateTimeFormat('en-US', Object.assign({timeZone:tz}, opts)).format(new Date(ms)); }
+function dayKey(ms, tz){ return tzFmt(ms, tz, {year:'numeric', month:'2-digit', day:'2-digit'}); }
+function dayLabel(ms, tz){
+  const k = dayKey(ms, tz), now = Date.now();
+  if(k === dayKey(now, tz)) return 'Today';
+  if(k === dayKey(now + 86400000, tz)) return 'Tomorrow';
+  return tzFmt(ms, tz, {weekday:'long', month:'short', day:'numeric'});
+}
+function timeLabel(ms, tz){ return tzFmt(ms, tz, {hour:'numeric', minute:'2-digit'}).replace(' ', ' '); }
+function isLiveAppt(a){ return a.status !== 'cancelled' && a.status !== 'deleted'; }
+const OUTCOME_LABEL = {shown:'Showed', noshow:'No-show', sold:'Sold'};
+
+function renderAppointments(){
+  const c = getClient(), tz = c.tz, now = Date.now();
+  const body = document.getElementById('apptBody');
+  // Hidden until this client's calendar has synced once, so nobody sees an empty list that isn't true.
+  document.getElementById('apptCard').style.display = (c.apptSyncAt || c.isTest || currentRole === 'rep') ? '' : 'none';
+  if(!c.hasCalendar){
+    body.innerHTML = '<div class="ap-empty">Your appointments will show here once your calendar is connected. We set this up during launch.</div>';
+    return;
+  }
+  const appts = (c.appointments||[]).filter(isLiveAppt);
+  const upcoming = appts.filter(a=>a.endMs >= now).sort((a,b)=>a.startMs-b.startMs);
+  const past = appts.filter(a=>a.endMs < now).sort((a,b)=>b.startMs-a.startMs);
+  const needs = past.filter(a=>!a.outcome);
+  const marked = past.filter(a=>a.outcome).slice(0, 8);
+
+  let html = '';
+  if(needs.length){
+    html += `<div class="ap-section">How did these go? <span>One tap, so your numbers and billing stay right</span></div>`;
+    needs.forEach(a=>{ html += apptRow(a, tz, true); });
+  }
+  html += `<div class="ap-section">Coming up</div>`;
+  if(!upcoming.length){
+    html += '<div class="ap-empty">Nothing booked yet. New appointments show up here within a few minutes of booking.</div>';
+  } else {
+    let lastDay = '';
+    upcoming.forEach(a=>{
+      const d = dayLabel(a.startMs, tz);
+      if(d !== lastDay){ html += `<div class="ap-day">${esc(d)}</div>`; lastDay = d; }
+      html += apptRow(a, tz, false);
+    });
+  }
+  if(marked.length){
+    html += `<div class="ap-section">Recently marked</div>`;
+    marked.forEach(a=>{ html += apptRow(a, tz, false, true); });
+  }
+  body.innerHTML = html;
+  document.getElementById('apptSub').textContent = upcoming.length
+    ? `${upcoming.length} coming up${needs.length ? ` · ${needs.length} waiting on you` : ''}. Tap Brief before you go.`
+    : 'Tap Brief before you go: what they want, what they asked, what we promised';
+}
+
+function apptRow(a, tz, askOutcome, isMarked){
+  const where = a.city || (a.address||'').split(',').slice(-2,-1)[0] || '';
+  const whenTxt = askOutcome || isMarked ? tzFmt(a.startMs, tz, {month:'short', day:'numeric'}) : timeLabel(a.startMs, tz);
+  const unconfirmed = !askOutcome && !isMarked && a.status === 'new' ? '<span class="ap-tag wait">Not confirmed yet</span>' : '';
+  const tag = a.outcome ? `<span class="ap-tag ${a.outcome==='noshow'?'bad':'done'}">${OUTCOME_LABEL[a.outcome]}${a.outcome==='sold'&&a.outcomeValue?` $${Number(a.outcomeValue).toLocaleString('en-US')}`:''}</span>` : '';
+  const actions = askOutcome
+    ? `<button class="ap-btn ok" onclick="markOutcome('${a.id}','shown',this)">Showed</button>
+       <button class="ap-btn no" onclick="markOutcome('${a.id}','noshow',this)">No-show</button>
+       <button class="ap-btn sold" onclick="markOutcome('${a.id}','sold',this)">Sold</button>
+       <button class="ap-btn ghost" onclick="openBrief('${a.id}')">Brief</button>`
+    : isMarked
+      ? `<button class="ap-btn ghost" onclick="markOutcome('${a.id}','clear',this)">Change</button>`
+      : `<button class="ap-btn" onclick="openBrief('${a.id}')">Brief</button>`;
+  return `<div class="ap-row"><div class="ap-time">${esc(whenTxt)}</div>
+    <div class="ap-main"><div class="ap-name">${esc(a.name)}${unconfirmed}${tag}</div><div class="ap-meta">${esc(where)}${a.phone?` · ${esc(a.phone)}`:''}</div></div>
+    <div class="ap-actions${askOutcome?' many':''}">${actions}</div></div>`;
+}
+
+function briefHtml(a, tz, clientName){
+  const when = `${tzFmt(a.startMs, tz, {weekday:'long', month:'long', day:'numeric'})} at ${timeLabel(a.startMs, tz)}`;
+  const maps = a.address ? `https://maps.google.com/?q=${encodeURIComponent(a.address)}` : '';
+  const sections = (a.sections||[]).map(sec=>`<h3>${esc(sec.title)}</h3><ul>${sec.lines.map(l=>`<li>${esc(l)}</li>`).join('')}</ul>`).join('');
+  return `<h2>${esc(a.name)}</h2><div class="when">${esc(when)}${clientName?` · ${esc(clientName)}`:''}</div>
+    <div class="facts">
+      ${a.phone?`<a href="tel:${esc(a.phone)}">Call ${esc(a.phone)}</a>`:''}
+      ${maps?`<a href="${maps}" target="_blank" rel="noopener">${esc(a.address)}</a>`:''}
+    </div>
+    ${sections || '<p style="font-size:14px;color:var(--ink-muted)">Our notes from the call will show here once the appointment is confirmed.</p>'}
+    <div class="src">From our calls and texts with ${esc(a.firstName || 'them')} before booking.</div>`;
+}
+
+function openBrief(id){
+  const c = getClient(), a = (c.appointments||[]).find(x=>x.id===id);
+  if(!a) return;
+  const link = a.briefToken ? `${location.origin}/brief?t=${a.briefToken}` : '';
+  const sms = link ? `sms:?&body=${encodeURIComponent(`${a.name}, ${tzFmt(a.startMs, c.tz, {weekday:'short', month:'short', day:'numeric'})} at ${timeLabel(a.startMs, c.tz)}. Brief: ${link}`)}` : '';
+  const ov = document.createElement('div');
+  ov.className = 'sheet-overlay';
+  ov.innerHTML = `<div class="sheet" role="dialog" aria-modal="true">${briefHtml(a, c.tz)}
+    <div class="sheet-actions">
+      ${link?`<a class="btn-primary" href="${sms}">Text it to a rep</a><button class="btn-plain" id="briefCopy">Copy link</button>`:''}
+      <button class="btn-plain" id="briefClose">Close</button>
+    </div></div>`;
+  ov.addEventListener('click', e=>{ if(e.target===ov) ov.remove(); });
+  document.body.appendChild(ov);
+  ov.querySelector('#briefClose').onclick = ()=>ov.remove();
+  const cp = ov.querySelector('#briefCopy');
+  if(cp) cp.onclick = ()=>{ navigator.clipboard.writeText(link).then(()=>showToast('Link copied: anyone with it can open this brief')); };
+}
+
+function portalRequest(action, payload){
+  return new Promise(async (resolve, reject)=>{
+    try{
+      await ensureAnonAuth();
+      const ref = await db.collection('portalRequests').add(Object.assign({code:currentAccessCode, action, createdAt:Date.now()}, payload||{}));
+      const timer = setTimeout(()=>{ unsub(); reject(new Error('timeout')); }, 25000);
+      const unsub = ref.onSnapshot(snap=>{
+        const d = snap.data();
+        if(d && d.done){ clearTimeout(timer); unsub(); d.result && d.result.ok ? resolve(d.result) : reject(new Error((d.result&&d.result.error)||'failed')); }
+      }, err=>{ clearTimeout(timer); reject(err); });
+    }catch(err){ reject(err); }
+  });
+}
+
+async function markOutcome(id, outcome, btn){
+  const c = getClient(), a = (c.appointments||[]).find(x=>x.id===id);
+  if(!a) return;
+  let value = null;
+  if(outcome === 'sold'){
+    const raw = prompt(`Nice! What's the job worth for ${a.name}? (numbers only, optional)`, '');
+    if(raw === null) return;
+    value = Math.round(Number(String(raw).replace(/[^\d.]/g,'')) || 0);
+  }
+  const before = {outcome:a.outcome, outcomeValue:a.outcomeValue};
+  if(outcome === 'clear'){ delete a.outcome; delete a.outcomeValue; } else { a.outcome = outcome; a.outcomeValue = value; }
+  renderAppointments();
+  try{
+    await portalRequest('outcome', {appointmentId:id, outcome, value});
+    if(outcome !== 'clear') showToast(`${a.name}: ${OUTCOME_LABEL[outcome]}. Thanks, we've got it.`);
+  }catch(err){
+    console.error(err);
+    Object.assign(a, before); if(!before.outcome){ delete a.outcome; delete a.outcomeValue; }
+    renderAppointments();
+    showToast("That didn't save. Try again in a moment.");
+  }
+}
+
+/* ---------- team (owner only) ---------- */
+async function loadTeam(){
+  const body = document.getElementById('teamBody');
+  try{
+    const r = await portalRequest('team');
+    body.innerHTML = r.members.map(m=>`<div class="tm-row"><div class="who"><b>${esc(m.name)}${m.you?' (you)':''}</b><span>${m.role==='rep'?'Rep: appointments and briefs only':'Owner: everything'}${m.phone?` · ${esc(m.phone)}`:''}</span></div>
+      ${m.you||m.role!=='rep'?'':`<button class="ap-btn ghost" onclick="removeRep('${esc(m.code)}','${esc(m.name)}')">Remove</button>`}</div>`).join('');
+  }catch(err){
+    console.error(err);
+    body.innerHTML = '<div class="ap-empty">Couldn\'t load your team right now.</div>';
+  }
+}
+
+document.getElementById('teamForm').addEventListener('submit', async e=>{
+  e.preventDefault();
+  const name = document.getElementById('tmName').value.trim();
+  const phone = document.getElementById('tmPhone').value.trim();
+  if(!name) return;
+  const btn = document.getElementById('tmAdd');
+  btn.disabled = true; btn.textContent = 'Adding...';
+  try{
+    const r = await portalRequest('addMember', {name, phone, role:'rep'});
+    const msg = `Hi ${name.split(' ')[0]}, here's your BuildSignals login. It shows your appointments and a brief on each homeowner before you go: ${r.link}  (Tip: open it, then Share > Add to Home Screen.)`;
+    document.getElementById('teamNew').innerHTML = `<div class="tm-new"><b>${esc(name)} is added.</b> Their own link:<br><code>${esc(r.link)}</code><br>
+      <a class="ap-btn" style="display:inline-block;margin-top:10px;text-decoration:none" href="sms:${encodeURIComponent(phone)}?&body=${encodeURIComponent(msg)}">Text it to ${esc(name.split(' ')[0])}</a></div>`;
+    document.getElementById('tmName').value = ''; document.getElementById('tmPhone').value = '';
+    loadTeam();
+  }catch(err){
+    console.error(err); showToast("Couldn't add them. Try again in a moment.");
+  }
+  btn.disabled = false; btn.textContent = 'Add rep';
+});
+
+async function removeRep(code, name){
+  if(!confirm(`Remove ${name}? Their link stops working right away.`)) return;
+  try{ await portalRequest('removeMember', {memberCode:code}); showToast(`${name} removed`); loadTeam(); }
+  catch(err){ console.error(err); showToast("Couldn't remove them. Try again."); }
+}
+
+/* ---------- launch plan (new clients, until live) ---------- */
+const LAUNCH_STEPS = [
+  ['kickoff','Kickoff call done'],
+  ['facebook','Facebook access shared with us'],
+  ['card','Card added to your ad account'],
+  ['intake','Service area, schedule and team details sent'],
+  ['groupchat','Appointment group chat set up'],
+  ['ads','Ads approved'],
+  ['live','Ads live'],
+];
+function renderLaunchPlan(){
+  const c = getClient(), slot = document.getElementById('launchSlot');
+  const ob = c.onboarding;
+  if(!ob || (ob.steps||{}).live){ slot.innerHTML = ''; return; }
+  const steps = ob.steps || {};
+  const done = LAUNCH_STEPS.filter(([k])=>steps[k]).length;
+  const launch = ob.launchDate ? new Date(ob.launchDate + 'T12:00:00').toLocaleDateString('en-US', {weekday:'long', month:'long', day:'numeric'}) : 'within 3 days of Facebook access';
+  slot.innerHTML = `<div class="card"><div class="card-head"><div><div class="card-title">Your launch plan</div>
+    <div class="card-title-sub">Target launch: <b>${esc(launch)}</b> · ${done} of ${LAUNCH_STEPS.length} done</div></div></div>
+    <ul class="lp-steps">${LAUNCH_STEPS.map(([k,l])=>`<li class="${steps[k]?'done':''}"><div class="lp-box">${steps[k]?'&#10003;':''}</div><span>${esc(l)}</span></li>`).join('')}</ul>
+    ${steps.facebook?'':`<div class="lp-fb"><b>Facebook access: pick one</b>
+      <ol><li><b>Easiest:</b> send us your Business portfolio ID. Find it at business.facebook.com > Settings > Business info, and text it in your group chat. We send the access request, you tap Approve.</li>
+      <li><b>Do it yourself:</b> in business.facebook.com > Settings > Users > People, tap Invite people, add the email we sent you, and give full control of your Page and ad account. Ask us for the step-by-step guide with screenshots.</li></ol>
+      Your ads launch within 3 days of getting access.</div>`}</div>`;
+}
+
+/* ---------- add to home screen ---------- */
+let deferredInstall = null;
+window.addEventListener('beforeinstallprompt', e=>{ e.preventDefault(); deferredInstall = e; renderInstall(); });
+function renderInstall(){
+  const slot = document.getElementById('installSlot');
+  if(!slot) return;
+  const standalone = window.matchMedia('(display-mode: standalone)').matches || navigator.standalone;
+  if(standalone || localStorage.getItem('bs_install_dismissed') || !activeClientId){ slot.innerHTML = ''; return; }
+  const ios = /iphone|ipad|ipod/i.test(navigator.userAgent);
+  const mobile = /iphone|ipad|ipod|android/i.test(navigator.userAgent);
+  if(!mobile && !deferredInstall){ slot.innerHTML = ''; return; }
+  const how = ios ? 'Tap the Share button, then <b style="display:inline">Add to Home Screen</b>.' : 'One tap and it sits on your phone like an app.';
+  slot.innerHTML = `<div class="card install-card"><img src="/portal-icon-192.png" alt="">
+    <div class="txt"><b>Keep this on your phone</b>${how} New appointments are always one tap away.</div>
+    ${deferredInstall?'<button class="ap-btn" id="installBtn">Add</button>':''}
+    <button class="ap-btn ghost" id="installHide" aria-label="Hide">&#10005;</button></div>`;
+  const b = document.getElementById('installBtn');
+  if(b) b.onclick = async ()=>{ deferredInstall.prompt(); await deferredInstall.userChoice; deferredInstall = null; renderInstall(); };
+  document.getElementById('installHide').onclick = ()=>{ localStorage.setItem('bs_install_dismissed','1'); slot.innerHTML=''; };
 }
 
 /* ============================================================

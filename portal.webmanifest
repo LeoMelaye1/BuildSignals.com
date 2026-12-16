@@ -1,0 +1,12 @@
+{
+  "name": "BuildSignals Portal",
+  "short_name": "BuildSignals",
+  "description": "Your appointments, briefs and results from BuildSignals.",
+  "display": "standalone",
+  "background_color": "#FAFAFA",
+  "theme_color": "#0B5FFF",
+  "icons": [
+    { "src": "/portal-icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any maskable" },
+    { "src": "/portal-icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable" }
+  ]
+}

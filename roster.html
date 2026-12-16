@@ -207,6 +207,19 @@
     <label class="field-label" style="margin-top:2px;">GoHighLevel pipeline ID</label>
     <input class="text-input" id="newGhlPipeline" placeholder="From the URL when viewing the pipeline, e.g. tKQi2Fyy5NWH3Elpk2Ur">
 
+    <label class="field-label" style="margin-top:2px;">GoHighLevel calendar ID</label>
+    <input class="text-input" id="newGhlCalendar" placeholder="From the calendar's settings URL, e.g. K6XUVjb6pKNeP2ZNpJD4">
+    <div class="stage-map-hint" style="margin-top:-10px;">Fills the Appointments list and the appointment briefs on their portal.</div>
+
+    <label class="field-label" style="margin-top:2px;">Time zone</label>
+    <select class="text-input" id="newTz">
+      <option value="America/Los_Angeles">Pacific</option>
+      <option value="America/Denver">Mountain</option>
+      <option value="America/Phoenix">Arizona</option>
+      <option value="America/Chicago">Central</option>
+      <option value="America/New_York">Eastern</option>
+    </select>
+
     <label class="field-label" style="margin-top:2px;">Google Drive upload folder link</label>
     <input class="text-input" id="newDriveFolder" placeholder="https://drive.google.com/drive/folders/...">
     <div class="stage-map-hint" style="margin-top:-10px;">If set, the portal's Upload tab sends the client to this folder instead of the built-in uploader. Share the folder with their email so they can add files.</div>
@@ -439,7 +452,8 @@ function openAddModal(){
   document.getElementById('modalTitle').textContent = 'Add a client';
   document.getElementById('confirmAdd').textContent = 'Create client';
   document.getElementById('removeClient').style.display = 'none';
-  ['newName','newSub','newGhlPipeline','newDriveFolder'].forEach(id=>document.getElementById(id).value='');
+  ['newName','newSub','newGhlPipeline','newGhlCalendar','newDriveFolder'].forEach(id=>document.getElementById(id).value='');
+  document.getElementById('newTz').value = 'America/Los_Angeles';
   ['newAdSpend','newRevenue','newClosed','newAppts','newManualAppts'].forEach(id=>document.getElementById(id).value='0');
   STAGE_MAP_FIELDS.forEach(([id, appStage, ghlGuess])=>document.getElementById(id).value = ghlGuess);
   renderExtraStageNames();
@@ -468,6 +482,8 @@ async function openEditModal(clientId){
     document.getElementById('newAppts').value = c.baselineAppointments || 0;
     document.getElementById('newManualAppts').value = c.manualApptAdjustment || 0;
     document.getElementById('newGhlPipeline').value = c.ghlPipelineId || '';
+    document.getElementById('newGhlCalendar').value = c.ghlCalendarId || '';
+    document.getElementById('newTz').value = c.tz || 'America/Los_Angeles';
     document.getElementById('newDriveFolder').value = c.driveFolderUrl || '';
 
     // stored stageMap is {ghlName: appStage}, and a portal stage can have several GHL names
@@ -573,6 +589,8 @@ document.getElementById('confirmAdd').addEventListener('click', async ()=>{
   const manualApptAdjustment = parseInt(document.getElementById('newManualAppts').value) || 0;
   const initials = autoInitials(name);
   const ghlPipelineId = document.getElementById('newGhlPipeline').value.trim();
+  const ghlCalendarId = document.getElementById('newGhlCalendar').value.trim();
+  const tz = document.getElementById('newTz').value;
   const driveFolderUrl = document.getElementById('newDriveFolder').value.trim();
 
   // Build GHL stage name -> portal stage name lookup, e.g. {"Appt Booked":"Booked"}
@@ -596,7 +614,7 @@ document.getElementById('confirmAdd').addEventListener('click', async ()=>{
       confirmBtn.textContent = 'Saving...';
       await db.collection('clients').doc(editingClientId).update({
         name, initials, sub, adSpend, baselineRevenue, baselineClosedCount, baselineAppointments,
-        manualApptAdjustment, ghlPipelineId, stageMap, driveFolderUrl
+        manualApptAdjustment, ghlPipelineId, ghlCalendarId, tz, stageMap, driveFolderUrl
       });
       closeAddModal();
       showToast('Client updated');
@@ -612,10 +630,12 @@ document.getElementById('confirmAdd').addEventListener('click', async ()=>{
         weeklyAppts: [0,0,0,0,0,0,0,0],
         weeklyDials: [0,0,0,0,0,0,0,0],
         ghlPipelineId,
+        ghlCalendarId,
+        tz,
         stageMap,
         driveFolderUrl
       });
-      await db.collection('access_codes').doc(code).set({ clientId: slug });
+      await db.collection('access_codes').doc(code).set({ clientId: slug, role: 'owner', name: 'Owner' });
 
       closeAddModal();
       showSuccess(name, code);
