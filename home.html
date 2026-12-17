@@ -2104,7 +2104,7 @@ async function loadInvites(){
     document.getElementById('invEmails').value = (r.emails||[]).join(', ');
     note.textContent = r.on ? `On: invites go to ${(r.emails||[]).join(', ')}.` : 'Off.';
   }catch(err){ console.error(err); note.textContent = "Couldn't load this right now."; }
-  if(location.hash === '#invites'){ const el = document.getElementById('invitesCard'); if(el) el.scrollIntoView({behavior:'smooth', block:'center'}); }
+  if(location.hash === '#invites'){ setTimeout(()=>{ const el = document.getElementById('invitesCard'); if(el) el.scrollIntoView({behavior:'smooth', block:'center'}); }, 400); }
 }
 document.getElementById('invitesForm').addEventListener('submit', async e=>{
   e.preventDefault();
