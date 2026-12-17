@@ -728,6 +728,21 @@
       </form>
     </div>
 
+    <div class="card owner-only" id="invitesCard">
+      <div class="card-head">
+        <div>
+          <div class="card-title">Appointments in your calendar</div>
+          <div class="card-title-sub">Get a Google or Outlook calendar invite for every appointment we book, with a full brief on the homeowner. Moves and cancellations update it.</div>
+        </div>
+      </div>
+      <form class="tm-form" id="invitesForm">
+        <label style="display:flex;align-items:center;gap:8px;width:100%;font-size:14px;font-weight:600"><input type="checkbox" id="invOn" style="flex:none;min-width:0;width:18px;height:18px"> Send me calendar invites</label>
+        <input id="invEmails" placeholder="Emails, separated by commas" autocomplete="off" inputmode="email">
+        <button class="ap-btn" type="submit" id="invSave">Save</button>
+      </form>
+      <div id="invNote" style="padding:0 22px 18px;font-size:12px;color:var(--ink-muted)"></div>
+    </div>
+
   </section>
 
   <!-- ================= REWARDS ================= -->
@@ -1196,7 +1211,7 @@ function unlockApp(){
   renderAppointments();
   renderLaunchPlan();
   renderInstall();
-  if(currentRole === 'owner') loadTeam();
+  if(currentRole === 'owner'){ loadTeam(); loadInvites(); }
   if(currentRole === 'rep'){
     document.getElementById('ovClientSub').textContent = (currentMemberName ? currentMemberName + ', here are' : 'Here are') + ' the appointments for ' + CLIENTS[activeClientId].name + '. Tap Brief before you go.';
   }
@@ -2079,6 +2094,33 @@ async function removeRep(code, name){
   try{ await portalRequest('removeMember', {memberCode:code}); showToast(`${name} removed`); loadTeam(); }
   catch(err){ console.error(err); showToast("Couldn't remove them. Try again."); }
 }
+
+/* ---------- calendar invites (owner only, Dec 16 2026) ---------- */
+async function loadInvites(){
+  const note = document.getElementById('invNote');
+  try{
+    const r = await portalRequest('invites');
+    document.getElementById('invOn').checked = !!r.on;
+    document.getElementById('invEmails').value = (r.emails||[]).join(', ');
+    note.textContent = r.on ? `On: invites go to ${(r.emails||[]).join(', ')}.` : 'Off.';
+  }catch(err){ console.error(err); note.textContent = "Couldn't load this right now."; }
+  if(location.hash === '#invites'){ const el = document.getElementById('invitesCard'); if(el) el.scrollIntoView({behavior:'smooth', block:'center'}); }
+}
+document.getElementById('invitesForm').addEventListener('submit', async e=>{
+  e.preventDefault();
+  const on = document.getElementById('invOn').checked;
+  const emails = document.getElementById('invEmails').value;
+  if(on && !emails.trim()){ showToast('Add at least one email.'); return; }
+  const btn = document.getElementById('invSave');
+  btn.disabled = true; btn.textContent = 'Saving...';
+  try{
+    const r = await portalRequest('setInvites', {value:{on, emails}});
+    document.getElementById('invEmails').value = (r.emails||[]).join(', ');
+    document.getElementById('invNote').textContent = r.on ? `On: invites go to ${r.emails.join(', ')}.` : 'Off.';
+    showToast(r.on ? 'Calendar invites are on.' : 'Calendar invites are off.');
+  }catch(err){ console.error(err); showToast(String(err.message)==='email-required' ? 'Add at least one email.' : "That didn't save. Try again in a moment."); }
+  btn.disabled = false; btn.textContent = 'Save';
+});
 
 /* ---------- launch plan (new clients, until live) ---------- */
 const LAUNCH_STEPS = [
