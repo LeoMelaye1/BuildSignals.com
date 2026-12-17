@@ -1,4 +1,4 @@
-// Slack slash command /client -> Firestore slackRequests/{id}. Org policy blocks public Cloud
+// Slack slash command /client and its new-client form (interactivity) -> Firestore slackRequests/{id}. Org policy blocks public Cloud
 // Functions on build-signals-client-portal, so this relay takes Slack's request and stores it as is.
 // It holds no secrets: the Firestore trigger onSlackRequest checks Slack's signature before acting
 // and answers on Slack's response_url. (Leo, Dec 16 2026)
@@ -8,7 +8,7 @@ const URL_ = 'https://firestore.googleapis.com/v1/projects/build-signals-client-
 export default async (req) => {
   if (req.method !== 'POST') return new Response('POST only', { status: 405 });
   const raw = await req.text();
-  if (raw.length > 6000) return new Response('too large', { status: 413 });
+  if (raw.length > 30000) return new Response('too large', { status: 413 });
   const ts = req.headers.get('x-slack-request-timestamp') || '';
   const sig = req.headers.get('x-slack-signature') || '';
   if (!ts || !sig) return new Response('missing signature', { status: 401 });
