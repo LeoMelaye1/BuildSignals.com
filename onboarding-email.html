@@ -50,7 +50,7 @@
   function btn(href, label){ return '<table role="presentation" cellpadding="0" cellspacing="0" style="margin:4px 0 18px;"><tr><td style="background:' + BLUE + ';border-radius:8px;"><a href="' + esc(href) + '" style="' + F + 'display:inline-block;padding:12px 22px;font-size:15px;font-weight:600;color:#ffffff;text-decoration:none;">' + esc(label) + '</a></td></tr></table>'; }
   function a(href, label){ return '<a href="' + esc(href) + '" style="color:' + BLUE + ';text-decoration:underline;">' + esc(label) + '</a>'; }
   function row(num, title, body){
-    return '<tr><td valign="top" style="' + F + 'width:30px;padding:12px 0;font-size:15px;font-weight:700;color:' + BLUE + ';">' + num + '</td>' +
+    return '<tr>' + (num ? '' : '<td style="width:0;padding:0;"></td>') + (num ? '<td valign="top" style="' + F + 'width:30px;padding:12px 0;font-size:15px;font-weight:700;color:' + BLUE + ';">' + num + '</td>' : '') +
       '<td valign="top" style="' + F + 'padding:12px 0;font-size:15px;line-height:1.6;color:' + INK + ';border-bottom:1px solid ' + LINE + ';"><b>' + esc(title) + '</b><br>' + body + '</td></tr>';
   }
   function list(rows){ return '<table role="presentation" cellpadding="0" cellspacing="0" width="100%" style="border-collapse:collapse;margin:0 0 6px;">' + rows.join('') + '</table>'; }
