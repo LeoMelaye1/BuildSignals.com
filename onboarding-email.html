@@ -110,24 +110,26 @@
   document.title = 'Onboarding email: ' + data.n;
 
   var status = document.getElementById('status');
+  function fallbackCopy(node){
+    var r = document.createRange(); r.selectNode(node); var sel = getSelection(); sel.removeAllRanges(); sel.addRange(r);
+    var ok = document.execCommand('copy'); sel.removeAllRanges(); return ok;
+  }
   function copy(){
     var node = document.getElementById('email').firstChild;
-    try {
+    var done = function(){ status.textContent = 'Copied. Paste it into the email body (Cmd+V).'; };
+    if (window.ClipboardItem && navigator.clipboard && navigator.clipboard.write) {
       var item = new ClipboardItem({ 'text/html': new Blob([node.outerHTML], {type:'text/html'}), 'text/plain': new Blob([node.innerText], {type:'text/plain'}) });
-      return navigator.clipboard.write([item]).then(function(){ status.textContent = 'Copied. Paste it into the email body.'; });
-    } catch(e) {
-      var r = document.createRange(); r.selectNode(node); var s = getSelection(); s.removeAllRanges(); s.addRange(r);
-      document.execCommand('copy'); s.removeAllRanges(); status.textContent = 'Copied. Paste it into the email body.';
-      return Promise.resolve();
+      return navigator.clipboard.write([item]).then(done, function(){ if (fallbackCopy(node)) done(); else status.textContent = 'Copy failed: select the email and press Cmd+C.'; });
     }
+    if (fallbackCopy(node)) done(); else status.textContent = 'Copy failed: select the email and press Cmd+C.';
+    return Promise.resolve();
   }
   document.getElementById('copy').onclick = copy;
   document.getElementById('gmail').onclick = function(){
-    var w = window.open('about:blank', '_blank');
-    copy().then(function(){
-      var q = new URLSearchParams({ view:'cm', fs:'1', to: data.e || '', su: subject });
-      if (w) w.location = 'https://mail.google.com/mail/?' + q.toString(); else location.href = 'https://mail.google.com/mail/?' + q.toString();
-    });
+    var q = new URLSearchParams({ view:'cm', fs:'1', to: data.e || '', su: subject });
+    var url = 'https://mail.google.com/mail/?' + q.toString();
+    // Copy while this page still has focus, then open Gmail.
+    copy().then(function(){ if (!window.open(url, '_blank')) location.href = url; });
   };
 })();
 </script>
