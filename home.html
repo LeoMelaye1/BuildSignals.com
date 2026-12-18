@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8"/>
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover"/>
-<title>BuildSignals — Client Portal</title>
+<title>BuildSignals Client Portal</title>
 <link rel="manifest" href="/portal.webmanifest">
 <link rel="apple-touch-icon" href="/portal-icon-180.png">
 <meta name="theme-color" content="#0B5FFF">
@@ -551,6 +551,71 @@
     .pillbar button.active{color:var(--signal);}
     main{padding-bottom:110px;}
   }
+
+  /* ---------- professional theme (Leo, Dec 17 2026): flat, neutral, no decoration ---------- */
+  :root{ --bg:#F5F6F8; --surface:#FFFFFF; --surface-2:#F2F3F5; --border:#E3E5E9; --border-strong:#CDD1D8;
+    --ink:#111827; --ink-2:#374151; --ink-muted:#6B7280; --ink-faint:#9CA3AF;
+    --signal:#1F4FD8; --signal-deep:#173EA8; --signal-dim:#EEF2FC; --r-s:6px; --r-m:8px; --r-l:10px;
+    --sh-1:none; --sh-2:0 4px 16px rgba(17,24,39,.08); }
+  body{background:var(--bg); font-size:14px;}
+  .num{font-family:'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif; letter-spacing:-0.01em;}
+  header.topbar{background:#fff; backdrop-filter:none; -webkit-backdrop-filter:none; border-bottom:1px solid var(--border);}
+  .topbar-inner{max-width:1180px; padding:12px 28px; min-height:60px;}
+  .brand img{height:26px;}
+  .client-name-display{font-size:13px; font-weight:600; color:var(--ink); padding:6px 12px; border:1px solid var(--border); border-radius:6px; background:var(--surface-2);}
+  main{max-width:1180px; padding:28px 28px 80px;}
+  section.tab, .stat-card{animation:none !important;}
+  h1.page-title{font-size:24px; font-weight:700; letter-spacing:-0.015em;}
+  .page-sub{font-size:13.5px; margin-bottom:24px;}
+  .card{border-radius:var(--r-l); border:1px solid var(--border); box-shadow:none; margin-bottom:20px;}
+  .card-head{padding:18px 22px 14px; border-bottom:1px solid var(--border); align-items:center; gap:16px;}
+  .card-title{font-size:15px; font-weight:600; color:var(--ink);}
+  .card-title-sub{font-size:12.5px; color:var(--ink-muted); line-height:1.5; margin-top:3px; max-width:760px;}
+  .stat-grid{grid-template-columns:repeat(3,1fr); gap:0; background:#fff; border:1px solid var(--border); border-radius:var(--r-l); overflow:hidden; margin-bottom:20px;}
+  .stat-grid.five{grid-template-columns:repeat(5,1fr);}
+  .stat-card{border:none; border-right:1px solid var(--border); border-radius:0; box-shadow:none; padding:18px 22px;}
+  .stat-card:last-child{border-right:none;}
+  .stat-label{font-size:11.5px; font-weight:600; text-transform:uppercase; letter-spacing:.05em; color:var(--ink-muted); margin-bottom:8px;}
+  .stat-value{font-size:28px; font-weight:700; color:var(--ink);}
+  @media(max-width:1000px){ .stat-grid.five{grid-template-columns:repeat(3,1fr);} .stat-grid.five .stat-card{border-bottom:1px solid var(--border);} }
+  @media(max-width:600px){ .stat-grid, .stat-grid.five{grid-template-columns:1fr 1fr;} .stat-card{border-bottom:1px solid var(--border);} .stat-card:nth-child(1){grid-column:1 / -1;} .stat-value{font-size:24px;} }
+  .activity-toggle .card-title-sub{font-weight:400;}
+  .range-row{display:flex; align-items:center; justify-content:space-between; gap:16px; flex-wrap:wrap; margin-bottom:12px;}
+  .range-selector{display:inline-flex; gap:0; border:1px solid var(--border); border-radius:6px; overflow:hidden; background:#fff; margin:0;}
+  .range-pill{border-radius:0; background:#fff; border:none; border-right:1px solid var(--border); padding:7px 14px; color:var(--ink-2); font-weight:500;}
+  .range-pill:last-child{border-right:none;}
+  .range-pill:hover{background:var(--surface-2);}
+  .range-pill.active{background:var(--surface-2); color:var(--ink); font-weight:600;}
+  .range-caption{flex:1; min-width:240px; font-size:12px; color:var(--ink-muted);}
+  .ap-btn, .expand-hint{border-radius:6px; background:#fff; color:var(--ink-2); border:1px solid var(--border-strong); font-weight:600;}
+  .ap-btn:hover{background:var(--surface-2);}
+  .ap-btn.ok{color:#047857; border-color:#A7D7C5; background:#fff;}
+  .ap-btn.no{color:#B42318; border-color:#F1B8B2; background:#fff;}
+  .ap-btn.sold{color:#fff; background:var(--signal); border-color:var(--signal);}
+  .expand-hint .accordion-chevron{color:var(--ink-2);}
+  .ap-tag{border-radius:4px;}
+  .ap-day{font-size:11px; letter-spacing:.05em;}
+  .ap-time{font-family:inherit; font-weight:600;}
+  .a-stat{border-radius:8px; background:#fff; border:1px solid var(--border);}
+  .a-icon{border-radius:6px; background:var(--surface-2) !important; color:var(--ink-muted) !important;}
+  .filter-chip, .kanban-pill{border-radius:6px; border:1px solid var(--border); background:#fff; color:var(--ink-2);}
+  .filter-chip.active, .kanban-pill.active{background:var(--ink); color:#fff; border-color:var(--ink);}
+  .lead-search{border-radius:6px; background:#fff; border:1px solid var(--border-strong);}
+  .kanban-col-head{border-radius:6px; background:var(--surface-2) !important; color:var(--ink-2) !important; border-top:3px solid var(--border-strong);}
+  .kanban-col-head.booked{border-top-color:var(--signal);}
+  .kanban-col-head.showed{border-top-color:#0F7A66;}
+  .kanban-col-head.follow-up{border-top-color:#B8862E;}
+  .kanban-col-head.closed{border-top-color:#047857;}
+  .kanban-col-head.dead{border-top-color:#B42318;}
+  .kanban-card{border-radius:8px; box-shadow:none;}
+  .kanban-card:hover{box-shadow:var(--sh-2);}
+  .tm-form input{border-radius:6px; border:1px solid var(--border-strong);}
+  .tm-new{border-radius:8px;}
+  .sheet{border-radius:12px 12px 0 0;}
+  @media(min-width:700px){ .sheet{border-radius:12px;} }
+  .sheet .facts a, .sheet-actions button, .sheet-actions a{border-radius:6px;}
+  @media(max-width:600px){ .client-name-display{display:none;} .range-selector{display:grid; grid-template-columns:repeat(4,1fr); width:100%;} .range-pill{padding:8px 4px; font-size:12px; text-align:center;} .range-caption{min-width:0;} }
+  @media(max-width:600px){ .topbar-inner{padding:10px 16px;} main{padding:18px 14px 60px;} .brand img{height:22px;} .client-name-display{max-width:46vw;} }
 </style>
 </head>
 <body>
@@ -573,7 +638,7 @@
 <header class="topbar">
   <div class="topbar-inner">
     <div class="brand">
-      <img src="https://buildsignals.com/buildsignals.png" alt="BuildSignals" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';">
+      <img src="/buildsignals-horizontal-dark.png" alt="BuildSignals" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';">
       <span class="brand-fallback" style="display:none;">BuildSignals</span>
     </div>
     <div class="topbar-spacer"></div>
@@ -581,11 +646,6 @@
     <button class="logout-btn" id="logoutBtn" type="button" aria-label="Log out">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><path d="M16 17l5-5-5-5"/><path d="M21 12H9"/></svg>
     </button>
-  </div>
-  <div class="wave-strip" aria-hidden="true">
-    <svg viewBox="0 0 1000 34" preserveAspectRatio="none">
-      <path class="wave-line" d="M0,17 L60,17 L75,6 L90,28 L105,17 L160,17 L175,10 L190,24 L205,17 L280,17 L300,3 L318,30 L336,17 L420,17 L438,12 L456,22 L474,17 L560,17 L580,4 L600,29 L620,17 L700,17 L718,11 L736,23 L754,17 L840,17 L860,5 L880,28 L900,17 L1000,17"/>
-    </svg>
   </div>
 </header>
 
@@ -622,33 +682,18 @@
     </div>
 
     <div class="stat-grid owner-only">
-      <div class="stat-card money">
-        <div class="stat-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v20M17 6.5c0-2-2.2-3.5-5-3.5s-5 1.6-5 3.6c0 4.4 10 2.2 10 6.6 0 2-2.2 3.6-5 3.6s-5-1.5-5-3.5"/></svg></div>
-        <div class="stat-label">Total Revenue Generated</div>
-        <div class="stat-value num" id="statRevenue">$86,400</div>
-      </div>
-      <div class="stat-card">
-        <div class="stat-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M8 3v4M16 3v4M3 10h18"/></svg></div>
-        <div class="stat-label">Appointments Booked</div>
-        <div class="stat-value num" id="statAppts">41</div>
-      </div>
-      <div class="stat-card">
-        <div class="stat-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg></div>
-        <div class="stat-label">Deals Closed</div>
-        <div class="stat-value num" id="statClosed">9</div>
-      </div>
-      <div class="stat-card">
-        <div class="stat-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h4l3 8 4-16 3 8h4"/></svg></div>
-        <div class="stat-label">ROI on Ad Spend</div>
-        <div class="stat-value num" id="statRoi">8.8x</div>
-      </div>
+      <div class="stat-card"><div class="stat-label">Revenue generated</div><div class="stat-value num" id="statRevenue">$0</div></div>
+      <div class="stat-card"><div class="stat-label">Appointments booked</div><div class="stat-value num" id="statAppts">0</div></div>
+      <div class="stat-card"><div class="stat-label">Deals closed</div><div class="stat-value num" id="statClosed">0</div></div>
+      <div class="stat-card cost-card"><div class="stat-label">Avg. cost per appointment</div><div class="stat-value num" id="statCpa">-</div></div>
+      <div class="stat-card cost-card"><div class="stat-label">Avg. cost per lead</div><div class="stat-value num" id="statCpl">-</div></div>
     </div>
 
     <div class="card owner-only">
       <button type="button" class="card-head accordion-toggle activity-toggle" id="activityToggle" data-target="activityAccordionBody" aria-expanded="false">
         <div>
           <div class="card-title">Activity Log</div>
-          <div class="card-title-sub">Every call, text, and note — logged as it happens</div>
+          <div class="card-title-sub">Every call, text and note, logged as it happens</div>
         </div>
         <div class="expand-hint">
           <span id="activityExpandHint">View full log</span>
@@ -674,7 +719,7 @@
       <div class="card-head">
         <div>
           <div class="card-title">Your Leads &amp; Deals</div>
-          <div class="card-title-sub">Drag a card to move its stage — your total updates automatically</div>
+          <div class="card-title-sub">Drag a card to move its stage. Your totals update automatically.</div>
         </div>
       </div>
       <div class="lead-search">
@@ -1189,7 +1234,7 @@ function unlockApp(){
   document.getElementById('accessGate').style.display = 'none';
   document.getElementById('mainApp').style.display = 'block';
   document.getElementById('clientNameDisplay').textContent = CLIENTS[activeClientId].name;
-  document.title = CLIENTS[activeClientId].name + ' — BuildSignals Portal';
+  document.title = CLIENTS[activeClientId].name + ' | BuildSignals';
   renderOverview();
   renderUploads();
   renderAppointments();
@@ -1259,8 +1304,12 @@ function computeStats(c, range){
   const revenue = baseRevenue + closedLeads.reduce((s,l)=>s+(l.value||0),0);
   const closedCount = baseClosed + closedLeads.length;
   const apptCount = hadAppointment.length + manualAppts;
-  const roi = c.adSpend ? (revenue / c.adSpend) : 0;
-  return {revenue, closedCount, apptCount, roi};
+  // Ad spend is one all-time figure on the client doc, so the cost cards only show in All Time
+  // and only when spend is on file (Leo, Dec 17 2026: ROI out, cost per appointment and per lead in).
+  const spend = range==='all' && c.adSpend > 0 ? c.adSpend : 0;
+  const cpa = spend && apptCount ? spend / apptCount : null;
+  const cpl = spend && leads.length ? spend / leads.length : null;
+  return {revenue, closedCount, apptCount, cpa, cpl};
 }
 
 /* ============================================================
@@ -1287,11 +1336,11 @@ function getRangeCaption(c, range){
   }
   if(range === 'month'){
     const start = new Date(now.getFullYear(), now.getMonth(), 1);
-    return `Showing ${fmtShortDate(start)} through today (${todayText}) - your starting baseline is not included in this view.${closedNote}`;
+    return `Showing ${fmtShortDate(start)} through today (${todayText}). Your starting numbers are not included in this view.${closedNote}`;
   }
   const days = parseInt(range, 10);
   const start = new Date(now.getTime() - days*24*60*60*1000);
-  return `Showing ${fmtShortDate(start)} through today (${todayText}) - your starting baseline is not included in this view.${closedNote}`;
+  return `Showing ${fmtShortDate(start)} through today (${todayText}). Your starting numbers are not included in this view.${closedNote}`;
 }
 
 function renderStats(){
@@ -1300,7 +1349,10 @@ function renderStats(){
   document.getElementById('statRevenue').textContent = fmtMoney(s.revenue);
   document.getElementById('statAppts').textContent = s.apptCount;
   document.getElementById('statClosed').textContent = s.closedCount;
-  document.getElementById('statRoi').innerHTML = s.roi.toFixed(1)+'<small>x</small>';
+  document.getElementById('statCpa').textContent = s.cpa ? fmtMoney(s.cpa) : '-';
+  document.getElementById('statCpl').textContent = s.cpl ? fmtMoney(s.cpl) : '-';
+  document.querySelectorAll('.cost-card').forEach(el=>el.style.display = (s.cpa || s.cpl) ? '' : 'none');
+  document.querySelector('.stat-grid').classList.toggle('five', !!(s.cpa || s.cpl));
   document.getElementById('rangeCaption').textContent = getRangeCaption(c, activeTimeRange);
 }
 
@@ -1422,7 +1474,7 @@ function renderActivity(c){
   `;
 
   const list = document.getElementById('activityList');
-  if(!c.activity.length){ list.innerHTML = "<div class='empty-state'>No activity yet — once dialing starts, you'll see it here in real time.</div>"; return; }
+  if(!c.activity.length){ list.innerHTML = "<div class='empty-state'>No activity yet. Calls and texts show up here as they happen.</div>"; return; }
 
   const filtered = c.activity.filter(a=>{
     if(activityFilter==='all') return true;
@@ -1949,8 +2001,8 @@ function renderAppointments(){
   }
   body.innerHTML = html;
   document.getElementById('apptSub').textContent = upcoming.length
-    ? `${upcoming.length} coming up${needs.length ? ` · ${needs.length} waiting on you` : ''}. Tap Brief before you go.`
-    : 'Tap Brief before you go: what they want, what they asked, what we promised';
+    ? `${upcoming.length} coming up${needs.length ? ` · ${needs.length} waiting on you` : ''}. Tap Brief before you go, then mark each one Showed, No-show or Sold after the visit.`
+    : 'Every appointment we book shows up here within minutes. Tap Brief before you go, then mark it Showed, No-show or Sold after the visit. Your reps see this same list on their own login.';
 }
 
 function apptRow(a, tz, askOutcome, isMarked){
