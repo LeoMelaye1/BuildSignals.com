@@ -88,12 +88,23 @@
   ]);
   x += p('What counts as a shown appointment, and what is never billed: ' + a('https://buildsignals.com/shown-appointment', 'see the one-page summary') + '.', 'font-size:14px;color:' + MUTED + ';');
 
-  x += h('What happens next');
+  // Review calls: launch + 14 and + 30 days, a weekend moved to Monday (same rule as the invite job in buildsignals-portal).
+  function reviewDate(days){
+    if (!data.d) return '';
+    var t = new Date(data.d + 'T12:00:00'); t.setDate(t.getDate() + days);
+    if (t.getDay() === 6) t.setDate(t.getDate() + 2); else if (t.getDay() === 0) t.setDate(t.getDate() + 1);
+    return t.toLocaleDateString('en-US', { weekday:'long', month:'long', day:'numeric' });
+  }
+  var r14 = reviewDate(14), r30 = reviewDate(30);
+  x += h('Your timeline');
   x += list([
     row('', 'Day 1', 'We set up your pipeline, calendar and group chat, and build your ads from campaigns that are already working, with your name, city and logo. You get them for one approval.'),
     row('', 'Day 2', 'We run a test lead end to end and send the ads to Meta for review.'),
-    row('', launchText ? 'Day 3, ' + launchText : 'Day 3', 'Live.')
+    row('', launchText ? 'Day 3, ' + launchText + ': launch' : 'Day 3: launch', 'Your ads go live. Jennifer starts booking, and every appointment posts in your group chat and your portal.'),
+    row('', r14 ? '2 weeks in, ' + r14 + ': first review call' : '2 weeks in: first review call', 'We go over your first appointments together: how many showed, how they went, and what to adjust.'),
+    row('', r30 ? '30 days in, ' + r30 + ': 30-day review call' : '30 days in: 30-day review call', 'We look at the full month of results and decide together on the plan going forward.')
   ]);
+  x += p('Both review calls come to you as calendar invites with a Google Meet link. If a time doesn\u2019t work, reply or text us and we\u2019ll move it.', 'font-size:14px;color:' + MUTED + ';');
 
   x += h('Optional: appointments in your calendar');
   x += p('Want every appointment we book to show up in your Google or Outlook calendar, with a full brief on the homeowner? ' + a(data.p + '#invites', 'Turn it on here') + ' and enter the emails it should go to. You can change it any time.');
