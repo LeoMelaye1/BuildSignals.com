@@ -589,23 +589,7 @@
   </div>
 </header>
 
-<nav class="tabs">
-  <div class="pillbar" id="pillbar">
-    <div class="pill-indicator" id="pillIndicator"></div>
-    <button data-tab="overview" class="active" onclick="switchTab('overview')">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="9" rx="1.5"/><rect x="14" y="3" width="7" height="5" rx="1.5"/><rect x="14" y="12" width="7" height="9" rx="1.5"/><rect x="3" y="16" width="7" height="5" rx="1.5"/></svg>
-      <span>Overview</span>
-    </button>
-    <button data-tab="rewards" class="owner-only" onclick="switchTab('rewards')">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="8" width="18" height="13" rx="1.5"/><path d="M3 12h18"/><path d="M12 8v13"/><path d="M12 8c-1.7 0-3.2-1.4-3.2-3.1S9.7 2 11.3 2c1.6 2 .7 6-1.3 6z"/><path d="M12 8c1.7 0 3.2-1.4 3.2-3.1S14.3 2 12.7 2c-1.6 2-.7 6 1.3 6z"/></svg>
-      <span>Rewards</span>
-    </button>
-    <button data-tab="upload" class="owner-only" onclick="switchTab('upload')">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 15v3a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-3"/><path d="M7 9l5-5 5 5"/><path d="M12 4v13"/></svg>
-      <span>Upload</span>
-    </button>
-  </div>
-</nav>
+<!-- Rewards and Upload tabs removed (Leo, Dec 17 2026); Overview is the only view, so no tab bar. -->
 
 <main>
 
@@ -624,7 +608,7 @@
       <div id="apptBody"><div class="ap-empty">Loading appointments...</div></div>
     </div>
 
-    <div id="launchSlot" class="owner-only"></div>
+    <!-- Launch plan removed from the portal (Leo, Dec 17 2026). -->
     <div id="installSlot"></div>
 
     <div class="range-row owner-only">
@@ -2134,6 +2118,7 @@ const LAUNCH_STEPS = [
 ];
 function renderLaunchPlan(){
   const c = getClient(), slot = document.getElementById('launchSlot');
+  if(!slot) return; // launch plan removed from the page (Leo, Dec 17 2026)
   const ob = c.onboarding;
   if(!ob || (ob.steps||{}).live){ slot.innerHTML = ''; return; }
   const steps = ob.steps || {};
