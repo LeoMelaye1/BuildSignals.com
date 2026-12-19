@@ -97,6 +97,11 @@
           "@type": "WebPage",
           "name": "Walk-In Shower Leads for Remodelers | BuildSignals",
           "url": "https://buildsignals.com/solutions/walk-in-shower-leads"
+        },
+        {
+          "@type": "WebPage",
+          "name": "Walk-In Tub Leads, Booked as Appointments | BuildSignals",
+          "url": "https://buildsignals.com/solutions/walk-in-tub-leads"
         }
       ]
     },
@@ -188,6 +193,30 @@ footer a{color:var(--ink-3);text-decoration:none}
 footer a:hover{color:var(--ink-1)}
 @media (max-width:720px){.cards{grid-template-columns:1fr}nav.top a.link{display:none}main{padding:40px 0 56px}.container{padding:0 18px}}
 </style>
+<!-- Meta Pixel Code (BuildSignals ads pixel) -->
+<script>
+!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;
+n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;
+t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,
+document,'script','https://connect.facebook.net/en_US/fbevents.js');
+fbq('init', '2609465719513721');
+fbq('track', 'PageView');
+// Clicking the phone number counts as Contact; a link to the homepage calendar counts as OpenCalendar. The booking itself is tracked by the GHL calendar's own pixel setting.
+document.addEventListener('click', function (e) {
+  if (!e.target.closest) return;
+  if (e.target.closest('a[href*="widget/booking/"], a[href*="iclosed.io"], a[href^="tel:"], a[href^="sms:"]')) fbq('track', 'Contact');
+  else if (e.target.closest('a[href$="#book"]')) fbq('trackCustom', 'OpenCalendar');
+});
+</script>
+<noscript><img height="1" width="1" style="display:none" src="https://www.facebook.com/tr?id=2609465719513721&ev=PageView&noscript=1"/></noscript>
+<!-- End Meta Pixel Code -->
+<!-- Microsoft Clarity (heatmaps + session recordings) -->
+<script type="text/javascript">
+(function(c,l,a,r,i,t,y){c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
+t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
+y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);})(window, document, "clarity", "script", "yzjlvqkbsb");
+</script>
 </head>
 <body>
 <header>
@@ -217,6 +246,7 @@ footer a:hover{color:var(--ink-1)}
       <li><a class="t" href="/solutions/pay-per-appointment-leads.html">Pay per appointment leads</a><p>Pay only for qualified, budget-confirmed in-home estimates booked on your calendar. Exclusive leads, no contract.</p></li>
       <li><a class="t" href="/solutions/tub-to-shower-leads.html">Tub-to-shower conversions</a><p>Exclusive tub-to-shower conversion appointments for bathroom remodelers. We call every lead in minutes and book the estimate. 30-day trial, no retainer.</p></li>
       <li><a class="t" href="/solutions/walk-in-shower-leads.html">Walk-in showers</a><p>Exclusive walk-in shower appointments for bathroom remodelers. We call every lead in minutes and book the estimate. $100 per shown appointment.</p></li>
+      <li><a class="t" href="/solutions/walk-in-tub-leads.html">Walk-in tubs</a><p>Exclusive walk-in tub leads booked as in-home estimates. First month: no monthly fee, just $100 per appointment that shows.</p></li>
     </ul>
 
     <section class="cta">
